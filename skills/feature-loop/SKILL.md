@@ -13,7 +13,7 @@ Coordinate feature delivery using the existing functional-design and review-desi
 - Locate and read functional-design and review-design from the available skill catalog. Follow their referenced procedures where applicable rather than reproducing or weakening them here. If either dependency is missing, stop and report it.
 - Default to two review passes; accept an explicit limit of one to three. A pass means one review of the current change, not one finding or repair.
 - Resolve the implementer's model and an explicitly selected, different reviewer model from the request or a documented project setting. If the reviewer choice is missing, the implementer identity cannot be verified, or the requested reviewer cannot be launched, ask for the missing choice or report the limitation. Do not silently substitute models or claim model independence merely because a fresh agent was created. Continue independent repository exploration while awaiting a choice, but do not start the review loop without it.
-- Use the available delegation mechanism that supports the selected model. If the user selects a different agent product/provider, follow the applicable orchestration skill instead of treating an unrelated local model as equivalent.
+- When Rex can open a worker pane in the main agent's tab, use the model-to-harness routing in Visible worker panes. Otherwise use the available delegation mechanism that supports the selected model, preserving the visible-launch limitation reporting below. If the user selects a different agent product/provider, follow the applicable orchestration skill instead of treating an unrelated local model as equivalent.
 
 ## Multiple repositories and worktrees
 
@@ -55,6 +55,25 @@ Precedence: explicit task choice, explicit project configuration, host-specific 
 ## Visible worker panes
 
 Run delegated workers as visible terminal agent sessions. Read the installed Rex skill or `herdr --skill` for the terminal manager hosting the main agent. Herdr control requires `HERDR_ENV=1`. If visible launch is unavailable, report the limitation to the user.
+
+### Harness selection in Rex
+
+When the main agent is running in Rex and a new pane can be opened in its tab, choose each worker's CLI from the selected model family, not from the coordinator's harness. This applies to implementation, repairs, and independent review.
+
+| Selected model family | Harness to launch in the Rex pane |
+| --- | --- |
+| Anthropic Claude (including Opus, Sonnet, Haiku) | Claude Code: `claude` |
+| OpenAI GPT / Codex | Codex CLI: `codex` |
+| Google Gemini | Gemini CLI: `gemini` |
+| Other or ambiguous model names | Resolve the family and its supported CLI from documented configuration or ask the user; do not guess. |
+
+For example, an OpenCode coordinator requesting an Opus review launches `claude` with the verified Opus model option in the new Rex pane, not `opencode` with an Anthropic model ID. The reverse applies to a Claude coordinator requesting GPT review: launch `codex`.
+
+Verify the target CLI is installed, supports the requested model, and can authenticate on the worker host; inspect its current help/configuration for exact model options. A model available through the coordinator does not prove availability in the target CLI. If the required CLI/model is unavailable or launch fails, report the blocker and ask before substituting a harness or model. Do not silently fall back to the coordinator's harness.
+
+This routing rule applies only to usable Rex worker panes. Confirm the main agent's session/pane through the Rex skill; a binary on PATH or stale environment variables alone are insufficient. On cloud agents without Rex, outside Rex, or when pane creation is unavailable, retain the existing supported-model delegation path and report any visible-launch limitation; ask how to proceed when required above. Herdr behavior is unchanged. Lack of a native model CLI is not lack of Rex pane capability.
+
+### Pane lifecycle
 
 In Rex, keep the main agent in its current tab. Start each new worker agent session in a new pane in that same tab, with an explicit worktree, descriptive label, and `--focus=false`. Use `rex session inspect "$REX_SESSION" --json` to find the tab containing the main agent's pane and inspect its tiled layout before each launch. Count all existing columns, including the main agent and completed workers, using the distinct left edges of tiled pane rectangles.
 
