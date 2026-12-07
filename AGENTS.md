@@ -72,3 +72,8 @@
 
 ## Elixir ecto migration
 - Do NOT run mix ecto.rollback or ecto.migration. For tests, if you need to run prepend with MIX_ENV=test to run ecto.rollback
+
+## Rex naming
+
+- Preserve Rex session names unless I explicitly ask to rename a session.
+- Name only your Rex tab after the task. In the CLI a tab is a window: use `rex block inspect "$REX_BLOCK" --json` to find its window ID, then `rex window rename -s "$REX_SESSION" "$window_id" <label>`. Do not assume the currently focused tab is yours.
