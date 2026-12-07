@@ -10,10 +10,10 @@ Coordinate feature delivery using the existing functional-design and review-desi
 ## Setup
 
 - Read applicable AGENTS.md and repository instructions. Preserve their worktree, permissions, verification, commit, and push requirements. This workflow grants no additional external-action permissions.
-- Locate and read functional-design and review-design from the available skill catalog. Follow their referenced procedures where applicable rather than reproducing or weakening them here. If either dependency is missing, stop and report it.
+- Locate functional-design from the available skill catalog. Read the local review-design and requesting-code-review from the rules file's symlink-resolved sibling skills directory, not a cached same-named skill. Follow their referenced procedures rather than weakening them here. If a dependency is missing, stop and report it.
 - Default to two review passes; accept an explicit limit of one to three. A pass means one review of the current change, not one finding or repair.
-- Resolve the implementer's model and an explicitly selected, different reviewer model from the request or a documented project setting. If the reviewer choice is missing, the implementer identity cannot be verified, or the requested reviewer cannot be launched, ask for the missing choice or report the limitation. Do not silently substitute models or claim model independence merely because a fresh agent was created. Continue independent repository exploration while awaiting a choice, but do not start the review loop without it.
-- When Rex can open a worker pane in the main agent's tab, use the model-to-harness routing in Visible worker panes. Otherwise use the available delegation mechanism that supports the selected model, preserving the visible-launch limitation reporting below. If the user selects a different agent product/provider, follow the applicable orchestration skill instead of treating an unrelated local model as equivalent.
+- Use the local requesting-code-review skill for reviewer selection, Rex routing, dual-review requests, and disclosed non-Rex fallback. Its review-specific rules take precedence over worker routing below. Do not claim model independence merely because a fresh agent was created.
+- For implementation and repair workers, use Visible worker panes when Rex can open a pane; otherwise use supported delegation and report the limitation. For reviewers, always use requesting-code-review, including its stricter Rex failure handling.
 
 ## Multiple repositories and worktrees
 
@@ -43,7 +43,7 @@ Precedence: explicit task choice, explicit project configuration, host-specific 
 - For big features, prefer Opus or Astra. Big includes new domain behavior, architectural decisions, or substantial cross-module changes. Use an explicit user/project choice first; otherwise use the already-selected model if it is one of these preferred families. If neither is selected and both are available, ask which to use. Do not invent a preference between Opus and Astra.
 - If the active model does not match the preference, disclose it. A supported visible worker may perform implementation on the preferred model; otherwise ask for a client model switch or an authorized alternative before implementation. Do not silently label the current model as the preferred one.
 - These are user-provided model names, not verified provider IDs or availability claims. Resolve exact selectable IDs from the actual client/CLI before launch; never invent model flags or assume cross-provider access.
-- Choose the reviewer separately using the Setup requirements: an explicitly selected different model is still required. Cursor's implementation preference does not extend to external reviewers; do not select Grok 4.7 for them. Visible review workers may run through Rex or Herdr if the environment supports control; otherwise report the limitation and ask how to proceed.
+- Choose reviewers using requesting-code-review defaults unless the user specifies them. Cursor's implementation preference does not extend to external reviewers; do not select Grok 4.7 for them.
 
 ## Plan and implement
 
@@ -58,7 +58,7 @@ Run delegated workers as visible terminal agent sessions. Read the installed Rex
 
 ### Harness selection in Rex
 
-When the main agent is running in Rex and a new pane can be opened in its tab, choose each worker's CLI from the selected model family, not from the coordinator's harness. This applies to implementation, repairs, and independent review.
+When the main agent is running in Rex and a new pane can be opened in its tab, choose each implementation/repair worker's CLI from the selected model family, not from the coordinator's harness. Review workers instead follow requesting-code-review, including its Agy/Gemini selection rule.
 
 | Selected model family | Harness to launch in the Rex pane |
 | --- | --- |
@@ -71,7 +71,7 @@ For example, an OpenCode coordinator requesting an Opus review launches `claude`
 
 Verify the target CLI is installed, supports the requested model, and can authenticate on the worker host; inspect its current help/configuration for exact model options. A model available through the coordinator does not prove availability in the target CLI. If the required CLI/model is unavailable or launch fails, report the blocker and ask before substituting a harness or model. Do not silently fall back to the coordinator's harness.
 
-This routing rule applies only to usable Rex worker panes. Confirm the main agent's session/pane through the Rex skill; a binary on PATH or stale environment variables alone are insufficient. On cloud agents without Rex, outside Rex, or when pane creation is unavailable, retain the existing supported-model delegation path and report any visible-launch limitation; ask how to proceed when required above. Herdr behavior is unchanged. Lack of a native model CLI is not lack of Rex pane capability.
+For implementation/repair workers this routing rule applies only to usable Rex panes. Confirm the main agent's session/pane through the Rex skill; a binary on PATH or stale environment variables alone are insufficient. On cloud agents without Rex, outside Rex, or when pane creation is unavailable, retain supported-model delegation and report the visible-launch limitation. Herdr implementation/repair behavior is unchanged. For reviews in verified Rex, unavailable pane creation is a blocker, never grounds for a subagent fallback; outside Rex (including Herdr), use requesting-code-review's subagent policy. Lack of a native model CLI is not lack of Rex pane capability.
 
 ### Pane lifecycle
 
@@ -86,7 +86,7 @@ In Herdr, preserve focus, record worker identifiers, and use its agent lifecycle
 
 ## Independent review
 
-Run reviews sequentially; never let the reviewer and implementer mutate the same files concurrently. Start a fresh reviewer context for each pass, with the explicitly selected different model. Do not pass the implementer's full conversational history or a desired verdict.
+Run repair/review passes sequentially; never edit while reviewers inspect the files. Within a pass, two requested reviewers may run concurrently and independently under requesting-code-review. Start fresh reviewer contexts for each pass using its model-selection policy. Do not pass the implementer's full conversational history or a desired verdict.
 
 Give the reviewer:
 
