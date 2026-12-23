@@ -23,3 +23,10 @@ Non-trivial changes follow ~/.agents/WORKFLOW.md (clarify → scope → plan →
 ## Project facts
 Project-specific facts (commands, database, flags, tenancy, sensitive data) live in each repo's docs/agents/PROJECT.md. Never assume them; read it, or create it with the project-profile skill.
 ```
+
+## Phase 6: usage guide and upkeep
+
+```md
+## Skills guide
+When and how to use each skill: ~/.agents/USAGE.md. When a skill is added, removed, renamed or its trigger changes, update USAGE.md and docs/agents/TRIGGERS.md in the same commit.
+```
