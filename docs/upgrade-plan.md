@@ -36,9 +36,11 @@ The general-practice skills (grill, TDD, debugging, plan writing) can come from 
 
 ## How to use this plan
 
-- Run **one phase per agent session** (any coding agent), starting from a fresh branch: `git checkout -b agents/phase-N`.
+- Work on **one branch** for the whole upgrade: `git checkout -b upgrade/agents`. Open a PR to `main` at the end.
+- Run **one phase per agent session** (any coding agent). Fresh sessions keep the agent from drifting; the plan file and git history carry the context.
 - Paste the **Prompt** block for a step into the session. Check the **Done when** list before moving on.
-- Commit after each step, so any step can be reverted on its own.
+- Make **one commit per phase**, with a message starting with the phase, e.g. `Phase 1: scope contract, project profile`. The agent finds where to resume with `git log --oneline`. Don't commit in the middle of a phase.
+- Optional: at the end of each phase, review the uncommitted diff with `requesting-code-review` before committing.
 - Paste this preamble at the start of each session:
 
 ```
@@ -55,7 +57,11 @@ You are helping me upgrade my agent instructions folder at .agents/ (agent-agnos
 - Each SKILL.md has YAML frontmatter (name, description) and stays under ~200 lines.
   Put long examples in a references/ subfolder next to it.
 - The description field decides when a skill triggers: say WHEN to use it, concretely.
-- Show me a diff before writing. Stop after each step and wait for me.
+- Work through the steps of the current phase in order. After each step, check its "Done when"
+  and tell me the result in one line. Don't commit between steps.
+- Stop and ask only when a step needs my decision.
+- At the end of the phase, show me the full diff and a summary, then make ONE commit
+  "Phase N: <short summary>" after I approve. Then stop.
 ```
 
 ---
