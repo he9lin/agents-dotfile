@@ -459,6 +459,24 @@
       "skillFolderHash": "64ce6cc705c6adb05c9e2231f670ba283883ff13",
       "installedAt": "2026-10-26T16:27:50.863Z",
       "updatedAt": "2026-10-26T16:27:50.863Z"
+    },
+    "show-me": {
+      "source": "humanlayer/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/humanlayer/skills.git",
+      "skillPath": "plugins/show-me/skills/show-me/SKILL.md",
+      "skillFolderHash": "362200ac2fb3c17b765049444e88de73767e6d08",
+      "installedAt": "2026-12-08T21:33:05.057Z",
+      "updatedAt": "2026-12-08T21:33:05.057Z"
+    },
+    "migrate-oxlint-config": {
+      "source": "cloudflare/oxlint-config",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/oxlint-config.git",
+      "skillPath": "skills/migrate-oxlint-config/SKILL.md",
+      "skillFolderHash": "0d83f2141dada762a620a47ac76938bc4c9ac22e",
+      "installedAt": "2026-12-08T21:56:23.815Z",
+      "updatedAt": "2026-12-08T21:56:23.815Z"
     }
   },
   "dismissed": {
