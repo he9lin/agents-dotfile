@@ -5,7 +5,7 @@ description: Prevent cross-tenant data access and sensitive-data leaks. Use when
 
 # Tenancy and PII Guard
 
-Read the tenancy model and sensitive-data classes from the project's `docs/agents/PROJECT.md`. If the project isn't multi-tenant, skip the tenancy checks. If PROJECT.md doesn't say, ask; don't guess.
+Read the tenancy model and sensitive-data classes from the project's `docs/agents/PROJECT.md`. If the project isn't multi-tenant, skip the tenancy checks. If PROJECT.md doesn't say, look at how existing queries are scoped and say what you inferred; if the code doesn't settle it, ask. Don't guess.
 
 ## Tenancy checks
 
@@ -25,4 +25,4 @@ Read the tenancy model and sensitive-data classes from the project's `docs/agent
 
 ## Report
 
-List each check as pass / n/a / risk, with file:line, in the implementation report's risk section.
+List each check as pass / n/a / risk, with file:line, in the implementation report's appendix, with any risk also named in its risk section.

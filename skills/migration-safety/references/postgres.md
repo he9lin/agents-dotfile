@@ -4,7 +4,7 @@
 |---|---|---|
 | Add index | `CREATE INDEX CONCURRENTLY` (outside a transaction) | plain `CREATE INDEX` on a large table |
 | Drop index | `DROP INDEX CONCURRENTLY` | plain `DROP INDEX` |
-| Add NOT NULL | `ADD CONSTRAINT … CHECK (col IS NOT NULL) NOT VALID`, then `VALIDATE CONSTRAINT`, then `SET NOT NULL` (PG12+ uses the validated check, no full scan). Add the check only after deployed code writes the column and the backfill is done: `NOT VALID` skips existing rows but still rejects every new insert, and any update to a row that is still null | `ALTER COLUMN … SET NOT NULL` directly on a large table |
+| Add NOT NULL | `ADD CONSTRAINT … CHECK (col IS NOT NULL) NOT VALID`, then `VALIDATE CONSTRAINT`, then `SET NOT NULL` (PG12+ uses the validated check, no full scan). Add the check only after deployed code writes the column and the backfill is done: `NOT VALID` skips existing rows but the check still rejects inserts that leave the column null, and any update to a row that is still null | `ALTER COLUMN … SET NOT NULL` directly on a large table |
 | Add foreign key | `ADD CONSTRAINT … FOREIGN KEY … NOT VALID`, then `VALIDATE CONSTRAINT` separately | adding a validated FK in one step |
 | Add column with default | constants and `now()` don't rewrite the table (PG11+) | volatile defaults (`clock_timestamp()`, `random()`, `gen_random_uuid()`) rewrite it; add the column without a default, set the default, then backfill in batches |
 | Change column type | expand/contract with a new column | `ALTER COLUMN … TYPE` (usually rewrites the table) |

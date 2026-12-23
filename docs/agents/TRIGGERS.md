@@ -9,6 +9,7 @@ For each skill in the coding flow: requests that should trigger it, and similar 
 | feature-loop | "Implement this feature with review"; "build X and have another model review it" | "Explain this code"; one-line fixes |
 | functional-design | Planning a scheduler, parser, rules engine, workflow; reviewing domain code; `DateTime.utc_now` in domain logic | Pure UI styling; dependency bumps |
 | domain-modeling | "What should we call this?"; editing CONTEXT.md; recording an ADR | Implementing a feature whose terms are already settled |
+| codebase-design | "Design the interface for this module"; deciding where a seam goes | Adding a function to an existing module |
 | systematic-debugging | "This test fails"; "users see a 500 on checkout"; "fix this bug" | "Add a new endpoint"; flaky CI caused by infrastructure the user is already handling |
 | verify-before-done | About to say "done"; before requesting review; before the report | Answering a question with no code change |
 | migration-safety | Any new migration; "add an index on orders.customer_id"; backfills | Changing a query without schema changes |

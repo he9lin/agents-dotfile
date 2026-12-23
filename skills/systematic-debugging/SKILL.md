@@ -40,7 +40,8 @@ Before changing the code:
 
 - Apply the safety skills the fix calls for (table in feature-loop, "Plan and implement" step 2).
 - Run verify-before-done.
-- Pick a tier from feature-loop's table and review with its reviewers and pass limits. When feature-loop started this fix, it handles the review.
+- Pick a tier from feature-loop's table. Unless it is Trivial, write the implementation report (implementation-report) and include the root cause below.
+- Review with that tier's reviewers and pass limits. When feature-loop started this fix, it handles the review.
 
 ## Report
 
