@@ -5,7 +5,7 @@ description: Use when the user asks to review code, requests one or two reviewer
 
 # Requesting an adversarial review
 
-Coordinate reviews; do not self-review as a substitute. This local skill replaces the cached Superpowers requesting-code-review dispatch procedure. The sibling `review-design/SKILL.md` owns the checklist. Use `receiving-code-review` when evaluating returned findings.
+Coordinate reviews; do not self-review as a substitute. This local skill replaces the cached Superpowers requesting-code-review dispatch procedure. The sibling `review-design/SKILL.md` owns the checklist. Use `receiving-code-review`, if it is installed, when evaluating returned findings.
 
 ## Select reviewers
 
@@ -31,7 +31,7 @@ A lens is a focused part of the review-design checklist. Use lenses when the coo
 | A: behaviour | Scope (checklist 1), requirements and correctness (2), edge cases and failure modes (retries, concurrency, partial failure, out-of-order events, time zones, rollback), integration across slices, modules and repositories |
 | B: design and safety | Types and boundaries via functional-design (4), simplicity (3), performance (5), architecture (6), tests (7), production safety (8) |
 
-Tell each reviewer its seat and lenses. Each still reports anything serious it notices outside its lenses, marked as such. With one seat, the reviewer applies the whole checklist, scope first. For a light per-slice review, ask only for scope and correctness.
+Tell each reviewer its seat and lenses. Each still reports anything serious it notices outside its lenses, marked as such. With one seat, the reviewer applies the whole checklist, scope first. For a light per-slice review or a Trivial-tier review, ask only for scope and correctness.
 
 Every reviewer gets the implementation report when one exists, and must flag anything the change does that the report doesn't mention.
 
@@ -57,4 +57,4 @@ Include the implementation report when one exists, and actual verification resul
 
 Require the review-design report. Reviewers must not edit or recursively launch reviewers. For terminal workers, retain output in a task-specific temporary report or captured transcript and verify process completion; partial output is not a completed review.
 
-Collect all requested reports before synthesizing. Deduplicate findings, retain reviewer attribution, and highlight disagreements rather than voting them away. Report missing/failed reviewers, actual model/harness identities, and checks not run. A zero-finding report is valid; it is not proof of correctness. Use receiving-code-review for evidence-based dispositions and request authorization before fixes.
+Collect all requested reports before synthesizing. Deduplicate findings, retain reviewer attribution, and highlight disagreements rather than voting them away. Report missing/failed reviewers, actual model/harness identities, and checks not run. A zero-finding report is valid; it is not proof of correctness. Give each finding an evidence-based disposition (receiving-code-review, if installed). For a standalone review, request authorization before fixes. When feature-loop or systematic-debugging requested the review, fixes within the agreed scope are already authorized; feature-loop's "Resolve and repeat" applies.

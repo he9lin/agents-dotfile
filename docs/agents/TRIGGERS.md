@@ -5,7 +5,7 @@ For each skill in the coding flow: requests that should trigger it, and similar 
 | Skill | Should trigger | Should not trigger |
 |---|---|---|
 | scope-contract | "Add a tracking ID to gift cards"; "Implement CSV export for invoices"; agent about to refactor a neighbouring module | "Rename this variable"; "What does this function do?" |
-| project-profile | First feature work in a repo without docs/agents/PROJECT.md; "what's the test command here?" with no profile | Repo already has a current PROJECT.md |
+| project-profile | "Profile this project"; PROJECT.md no longer matches the repo | In the middle of a feature because PROJECT.md is missing (infer, then suggest it) |
 | feature-loop | "Implement this feature with review"; "build X and have another model review it" | "Explain this code"; one-line fixes |
 | functional-design | Planning a scheduler, parser, rules engine, workflow; reviewing domain code; `DateTime.utc_now` in domain logic | Pure UI styling; dependency bumps |
 | domain-modeling | "What should we call this?"; editing CONTEXT.md; recording an ADR | Implementing a feature whose terms are already settled |

@@ -20,7 +20,7 @@ Run after verify-before-done and before the first review, so reviewers can check
 
 ## Write
 
-Save to `docs/reports/YYYY-MM-DD-<slug>.md` in the project repo and use the same content as the PR description. Keep it to about two screens. Link every claim to `path:line`.
+Save to `docs/reports/YYYY-MM-DD-<slug>.md` in the project repo and use the same content as the PR description. Keep the main sections to about two screens; put the safety checklists and the full file triage in a collapsed appendix at the end. Link every claim to `path:line`.
 
 ### 1. Summary
 Three lines at most: what, why, user-visible effect.
@@ -50,13 +50,13 @@ The boundary diagram marks where effects happen (database, HTTP, clock, randomne
 One line each, with `path:line` evidence or "n/a": functional core / effects at the edge; real-world data as domain types (no raw primitives, no status-plus-optional-fields); validation at the edges only; names match CONTEXT.md.
 
 ### 6. Risk and blast radius
-Paste the checklists that applied: migration-safety, idempotency-check, tenancy-pii-guard, flag-and-rollback (rollback plan). List affected callers.
+One line per safety skill that applied, naming any risk or unknown, plus the rollback plan. Full checklists go in the appendix (migration-safety, idempotency-check, tenancy-pii-guard, flag-and-rollback). List affected callers.
 
 ### 7. Test evidence
 Commands and pass/fail summaries from verify-before-done. Behaviours covered, one line each, and **behaviours not covered**, stated plainly. For bug fixes, the test that failed before the fix.
 
 ### 8. Review here
-Three to five spots that need human judgment, ranked, each as `path:line` plus the question to answer. Then triage every changed file: 🔴 read carefully, 🟡 skim, ⚪ mechanical (generated, renames, formatting).
+Three to five spots that need human judgment, ranked, each as `path:line` plus the question to answer. List the 🔴 files to read carefully. The appendix triages the rest: 🟡 skim, ⚪ mechanical (generated, renames, formatting).
 
 ## Rules
 

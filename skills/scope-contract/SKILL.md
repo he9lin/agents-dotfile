@@ -27,7 +27,7 @@ Keep IN SCOPE as narrow as the request allows. When the request is ambiguous abo
 
 - Don't refactor, rename, reformat, redesign or "fix" adjacent code, even if it looks wrong.
 - Don't add abstractions, configurability, dependencies, or handling for cases that cannot happen, unless the request needs them.
-- Match the existing style of the code you touch.
+- Match the existing style of the code you touch. New domain concepts you add still follow functional-design.
 - Spotted a real problem outside scope? Append it to `FOLLOWUPS.md` (format below) and keep going.
 - If the request cannot be done without leaving scope (the code you must change is broken in a way that blocks the task), stop and say so: what is blocking, the smallest change that unblocks it, and whether it should be a separate change first.
 
@@ -37,7 +37,7 @@ List every changed file and hunk. For each one outside IN SCOPE:
 - revert it, or
 - justify it in one line: why the task cannot work without it.
 
-Records this workflow asks for are not scope violations: `FOLLOWUPS.md` entries, the implementation report, and `CONTEXT.md` or ADR updates for terms and decisions in this change. Corrections to `docs/agents/PROJECT.md` are a separate change.
+Work an applicable safety skill requires (a flag, a backfill, an idempotency guard, a cross-tenant test) is in scope: list it in IN SCOPE when planning. Records this workflow asks for are not scope violations either: `FOLLOWUPS.md` entries, the implementation report, and `CONTEXT.md` or ADR updates for terms and decisions in this change. Corrections to `docs/agents/PROJECT.md` are a separate change.
 
 Move every reverted idea into `FOLLOWUPS.md`. Report the result in the scope section of the implementation report.
 

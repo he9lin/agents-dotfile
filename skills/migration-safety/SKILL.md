@@ -14,7 +14,7 @@ A migration runs against production data while the old code is still serving tra
 ## Rules
 
 1. **Never block writes for long.** Build indexes without a write lock. Avoid table rewrites on large tables.
-2. **Constraints in two steps.** Add the constraint without checking existing rows, then validate in a separate migration.
+2. **Check and foreign-key constraints in two steps.** Add the constraint without checking existing rows, then validate in a separate migration. For uniqueness, build a unique index without a write lock.
 3. **Schema and data separately.** A migration changes the schema or backfills data, never both. Backfill in batches, resumable, outside a single transaction.
 4. **Expand → migrate → contract.** Never rename or change a column's type in one step. Add the new shape, write to both, backfill, switch reads, then remove the old shape in a later deploy.
 5. **Old code must keep working.** The deploy runs migrations before or alongside new code; the previous release must still work against the migrated schema. Dropping a column the old code reads is a later, separate change.

@@ -1,6 +1,6 @@
 # Agents folder inventory
 
-Snapshot taken for the upgrade (docs/upgrade-plan.md, Phase 0). Update it when skills are added or removed.
+Skills that existed before the upgrade (docs/upgrade-plan.md), with their line counts at that time. The upgrade added scope-contract, project-profile, systematic-debugging, verify-before-done, migration-safety, flag-and-rollback, idempotency-check, tenancy-pii-guard, implementation-report and learn-from-review. USAGE.md is the current list of coding skills.
 
 ## Instruction files
 
@@ -17,9 +17,9 @@ Snapshot taken for the upgrade (docs/upgrade-plan.md, Phase 0). Update it when s
 | domain-modeling | based on mattpocock/skills@3216582, with local edits to SKILL.md and CONTEXT-FORMAT.md | CONTEXT.md glossary, CONTEXT-MAP.md, ADRs | Auto: terminology, CONTEXT.md, ADRs | 84 + 2 formats | Covers glossary and ADR steps of the plan. |
 | codebase-design | unmodified copy of mattpocock/skills@3216582 | Deep-module vocabulary | Auto: module/interface design | 114 + 2 refs | Used by improve-codebase-architecture. |
 | improve-codebase-architecture | unmodified copy of mattpocock/skills@3216582 | Architecture scan + HTML report | Manual only | 71 + 1 ref | Not part of the per-change flow. |
-| feature-loop | mine | Plan → implement → cross-model review loop (passes set by tier, 3 at most) | Auto: feature implementation with review loop | 120 | Workflow spine. Contains personal model/harness preferences and Rex/Herdr routing. |
+| feature-loop | mine | Plan → implement → cross-model review loop (1–3 passes) | Auto: feature implementation with review loop | 120 | Workflow spine. Contains personal model/harness preferences and Rex/Herdr routing. |
 | requesting-code-review | mine | Reviewer selection and dispatch (cross-family, Rex) | Auto: review requests | 47 | Pairs with review-design. |
-| review-design | mine | Adversarial review checklist and report | Auto: assigned review | 34 | Redesign ideas are suggestions for a separate change. |
+| review-design | mine | Adversarial review checklist and report | Auto: assigned review | 33 | Redesign ideas are suggestions for a separate change. |
 | ub-mode | vendored: unclebob/ub-mode | Make it work → right → practice; TDD; smallest edit | Meant for /ub-mode, but nothing blocks auto-triggering | 152 | "Redesign From First Principles" conflicts with small, scoped changes; "Push to the main line" conflicts with feature-loop's no-push rule. |
 | show-me | vendored: humanlayer/skills | Small visual explanations | Manual only | 128 | Reused for implementation-report diagrams. |
 | archify | vendored: tt-a1i/archify | Validated diagrams as HTML/SVG | Auto: diagram requests | 130 + tooling | Gitignored as upstream. |
@@ -31,7 +31,7 @@ Snapshot taken for the upgrade (docs/upgrade-plan.md, Phase 0). Update it when s
 
 ## Findings
 
-1. **Lock entries removed; needs confirming.** Phase 0 removed 48 entries from `.skill-lock.json`: 47 `backnotprop/pstack` skills and `stablyai/orca`'s `orchestration`. None are in `skills/` now. Git history shows `orchestration` was removed in 8582d3d and never shows the pstack skills, but that doesn't prove they were never installed. pstack is also in Cursor's plugin cache, so it may still load there, including its redesign principle. To restore the entries: `git checkout main -- .skill-lock.json`.
+1. **Lock entries removed.** Phase 0 removed 48 entries from `.skill-lock.json` for skills that aren't in `skills/`: 47 from `backnotprop/pstack` and `stablyai/orca`'s `orchestration`. Keep them out: with those entries present, `npx skills update -g` (tested with 1.12.2) reinstalls the missing skills into `skills/`. pstack is also in Cursor's plugin cache, which the lock file doesn't control, so its redesign principle may still load in Cursor.
 2. **Conflict: scope.** ub-mode's "Redesign From First Principles" pushes toward widening a change. scope-contract takes precedence, but outside feature-loop that depends on adding the AGENTS.md block. review-design's similar line was reworded.
 3. **Inconsistent vendoring.** `.gitignore` ignores archify and find-skills as upstream, while ub-mode, show-me, migrate-oxlint-config, convert-documents-to-markdown and the Matt Pocock skills are tracked. Pick one rule.
 4. **Vague or overlapping triggers.** None severe. feature-loop and requesting-code-review both describe reviewer selection, but feature-loop defers to requesting-code-review explicitly, which is fine.

@@ -15,11 +15,11 @@ Coordinate feature delivery using the existing functional-design and review-desi
 
   | Tier | When | Reviewers per pass | Pass limit |
   | --- | --- | --- | --- |
-  | **Big or risky** | At any size: changes how auth, money, tenant scoping or sensitive data is handled; a schema or data migration; a new external integration. (An ordinary query that follows the existing scoping doesn't count.) Or a large change: an architectural decision, or substantial work across several modules. | Two, split by lens (requesting-code-review, "Lenses") | 3 |
-  | **Trivial** | 1–2 lines, a rename, formatting, a patch or minor dependency bump, copy, or tests only | One; scope and correctness only. No implementation report | 1 |
+  | **Big or risky** | At any size: changes how auth, money, tenant scoping or sensitive data is handled; a migration that rewrites, backfills, constrains or drops existing data; a new external integration. (An ordinary query that follows the existing scoping doesn't count, nor does a purely additive migration such as a new table, a nullable column or a concurrent index: those are Normal, plus migration-safety.) Or a large change: an architectural decision, or substantial work across several modules. | Two, split by lens (requesting-code-review, "Lenses") | 3, and at least 2 |
+  | **Trivial** | 1–2 lines besides tests, a rename, formatting, a patch or minor dependency bump, copy, or tests only | One; scope and correctness only. No implementation report | 1 |
   | **Normal** | Everything else, including major dependency bumps | One; full review-design checklist | 2 |
 
-  The number of slices alone never makes a change Big. For Big or risky changes, also have one reviewer check the plan before implementation when it has more than one slice or contains a one-way decision.
+  The number of slices alone never makes a change Big. This table is separate from the small/big distinction under "Model preferences". The tier is provisional until the plan exists: confirm it at the end of planning step 2, and raise it if the work turns out riskier.
 - The pass limit is a ceiling, not a target: stop early as described in "Resolve and repeat". An explicit limit of one to three from the user replaces it. A pass means one review of the current change, not one finding or repair.
 - Use the local requesting-code-review skill for reviewer selection, Rex routing, dual-review requests, and disclosed non-Rex fallback. Its review-specific rules take precedence over worker routing below. Do not claim model independence merely because a fresh agent was created.
 - For implementation and repair workers, use Visible worker panes when Rex can open a pane; otherwise use supported delegation and report the limitation. For reviewers, always use requesting-code-review, including its stricter Rex failure handling.
@@ -56,7 +56,7 @@ Precedence: explicit task choice, explicit project configuration, host-specific 
 
 ## Plan and implement
 
-1. Read the feature requirements, surrounding code, and nearby reusable helpers. State assumptions, acceptance criteria, exclusions, and the verification approach. Ask about material ambiguities rather than inventing requirements. Write a scope contract with the scope-contract skill; the exclusions become its OUT OF SCOPE. Take verification commands from the project's `docs/agents/PROJECT.md`; if it is missing, create it first with project-profile, as its own change.
+1. Read the feature requirements, surrounding code, and nearby reusable helpers. State assumptions, acceptance criteria, exclusions, and the verification approach. Ask about material ambiguities rather than inventing requirements. Write a scope contract with the scope-contract skill; the exclusions become its OUT OF SCOPE. Take verification commands from the project's `docs/agents/PROJECT.md`. If it is missing, don't stop to create it: infer what this change needs from manifests and CI, say what was inferred, ask only what the repo can't answer, pass those facts to workers, and suggest project-profile in the final report.
 2. Apply functional-design Planning Mode, including the required candidate-domain hunt, skips, and design outputs for retained candidates. Preserve its least-power guidance for CRUD and one-off glue. Then split the plan into vertical slices: each one end-to-end, independently verifiable, small (aim for under ~300 changed lines), and ideally one commit. Order slices so each can ship on its own, behind a flag if needed. Flag slices that need an ADR (domain-modeling). Plan the slices inside the scope contract; anything outside it goes to `FOLLOWUPS.md`. List the safety skills the change needs, and plan for what they require:
 
    | The change touches | Apply |
@@ -66,8 +66,10 @@ Precedence: explicit task choice, explicit project configuration, host-specific 
    | Queries, endpoints, exports, logging or third-party calls involving user data | tenancy-pii-guard |
    | New user-visible or risky behaviour | flag-and-rollback |
 
+   Then confirm the review tier. If it is Big or risky and the plan has more than one slice or a one-way decision, have one reviewer check the plan before implementing.
+
 3. Proceed with implementation when authorized; do not invent a separate plan-approval gate. Establish the required branch/worktree before launching the implementation worker. Give it the approved scope, plan, acceptance criteria, and verification commands. Have it apply functional-design to the code and tests and report its changes and check results to the main agent.
-4. Implement slice by slice. For new behavior, write the failing test first and see it fail for the expected reason. For features with more than one slice, after each slice except the last run its checks and a light review (one fresh reviewer, scope and correctness only, no repair loop beyond fixing what it finds). The last slice goes straight to the full passes, which review the whole feature. Light reviews don't count as passes.
+4. Implement slice by slice. For new behavior, write the failing test first and see it fail for the expected reason. For features with more than one slice, after each slice except the last run its checks and a light review (one fresh reviewer, scope and correctness only, no repair loop beyond fixing what it finds). The last slice gets no light review; continue with step 5, and the full passes review the whole feature. Light reviews don't count as passes. Delimit each slice so its review sees only that slice: commit it when commits are authorized, otherwise save its diff to a task-specific temporary file before starting the next. When a slice must be deployed before the next one is safe (for example a column before its backfill, or a backfill before NOT NULL), end this loop at that slice: finish steps 5–7 and the review for what is done, and list the remaining slices as follow-up PRs.
 5. Complete the checklist of each safety skill listed in step 2, plus any the implementation turned out to need.
 6. Run the smallest relevant checks first, then verify-before-done. Have the implementation worker correct failures before requesting review. If checks cannot run, retain the exact limitation in the review packet and final report; do not label the change verified.
 7. Write the implementation report with the implementation-report skill before the first review pass (skip it for trivial changes).
@@ -134,9 +136,11 @@ Delegate fixes to an implementation worker. After fixes, rerun affected checks, 
 
 Only Critical and Important findings justify another pass. Minor findings and optional suggestions are dispositioned once and never trigger a pass on their own. A finding that repeats one already declined with a reason is not new unless the reviewer brings new evidence.
 
-Later passes narrow: the reviewer still receives the whole feature scope, but is asked to (1) verify the prior findings' dispositions, (2) review the repair changes and their direct callers in depth, and (3) apply only the lenses that produced Critical or Important findings in the previous pass. A seat that produced none is dropped. Only the first pass is a full sweep. Rotate reviewer families between passes when more than one is available.
+For a Big or risky change, the second pass always runs, even if the first was clean: both seats review the whole feature again in fresh contexts with their lenses swapped, because one look per lens misses things. Any third pass narrows as below.
 
-Stop early when the current pass has no actionable findings, prior material findings are resolved or explicitly dispositioned, and required verification passes. Otherwise continue until the configured pass limit.
+Narrowed passes (the second for Normal, the third for Big or risky): the reviewer still receives the whole feature scope, but is asked to (1) verify the prior findings' dispositions, (2) review the repair changes and their direct callers in depth, and (3) apply only the lenses that produced Critical or Important findings in the previous pass. A seat that produced none is dropped. Rotate reviewer families between passes when more than one is available.
+
+Stop as soon as the tier's minimum passes are done, the current pass has no Critical or Important findings, prior material findings are resolved or explicitly dispositioned, and required verification passes. Otherwise continue until the configured pass limit.
 
 If the limit is reached and Critical or Important findings keep appearing, treat that as a signal that the change is too big or the design is unsettled: say so and propose how to split it, instead of asking for more passes.
 

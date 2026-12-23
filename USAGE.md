@@ -7,7 +7,7 @@ How and when to use the coding skills in `~/.agents`. Stages are defined in [WOR
 | Situation | Say | What runs |
 |---|---|---|
 | New feature, non-trivial | "Implement <feature> with feature-loop." | feature-loop: clarify + scope contract → functional-design plan → slices, test first (light review between slices) → safety skills → verify → implementation report → review passes by tier → deliver |
-| Bug fix | "Bug: <symptom, error, how to reproduce>. Debug it systematically." | systematic-debugging (failing test first) → verify-before-done → report only if non-trivial |
+| Bug fix | "Bug: <symptom, error, how to reproduce>. Debug it systematically." | systematic-debugging (failing test first) → safety skills → verify-before-done → report unless trivial → review by tier |
 | Small change (1–2 lines, rename, copy, patch/minor deps) | "Small change: <what>. Verify and do a quick review." | implement → verify-before-done → one quick review (scope and correctness) |
 | Touches the schema | (add to any flow) "Check migration safety." | migration-safety |
 | Job, webhook, scheduled task, external call | "Check idempotency." | idempotency-check |
@@ -25,7 +25,7 @@ feature-loop applies the safety skills the change needs, and reviewers check for
 | Skill | Triggers on its own when | Say | Produces |
 |---|---|---|---|
 | scope-contract | non-trivial change; tempted to touch adjacent code | "Scope this." / "Check scope." | contract in the plan, diff check, FOLLOWUPS.md |
-| project-profile | PROJECT.md missing or stale | "Profile this project." | docs/agents/PROJECT.md |
+| project-profile | PROJECT.md out of date | "Profile this project." | docs/agents/PROJECT.md |
 | feature-loop | feature implementation with a review loop | "Implement X with feature-loop." | the whole feature flow |
 | functional-design | planning or reviewing domain code | "Apply functional design." | candidate domains, plan or findings |
 | domain-modeling | terminology, CONTEXT.md, ADRs | "Pin down the terms." | CONTEXT.md, docs/adr/ |
@@ -38,23 +38,25 @@ feature-loop applies the safety skills the change needs, and reviewers check for
 | implementation-report | after verifying, before the first review | "Write the report." | docs/reports/…md, PR description |
 | requesting-code-review + review-design | review requests; feature-loop passes | "Review this." / "Two reviewers." | findings by severity, verdict |
 | learn-from-review | after reviews; human caught a miss | "Learn from this." | FINDINGS.md entries, proposed rule diffs |
+| codebase-design | designing or reshaping a module's interface | "Use codebase-design." | interface options, deep-module vocabulary |
 | improve-codebase-architecture | manual only | "/improve-codebase-architecture" | HTML report of deepening opportunities |
 | show-me | manual only | "/show-me" | small visual explanation |
 | ub-mode | meant for "/ub-mode", but can trigger on its own when writing code | "/ub-mode" | work → right → practice discipline. scope-contract wins on redesigns; your push rules win over its "push to the main line" |
 
-## Review tiers (feature-loop)
+## Review tiers (features and bug fixes)
 
 First matching row wins: risk outranks size. feature-loop's own table is the authority.
 
 | Tier | When | Reviewers per pass | Most passes |
 |---|---|---|---|
-| Big or risky | any size: changes how auth, money, tenant scoping or sensitive data is handled, a migration, a new integration; or an architectural or many-module change | two, split by lens | 3 |
-| Trivial | 1–2 lines, rename, formatting, patch/minor dependency bump, copy, tests only | one, scope + correctness only, no report | 1 |
-| Normal | everything else | one | 2 |
+| Big or risky | any size: changes how auth, money, tenant scoping or sensitive data is handled; a migration that rewrites, backfills, constrains or drops existing data; a new integration; an architectural or many-module change | two, split by lens | 3 (at least 2) |
+| Trivial | 1–2 lines besides tests, rename, formatting, patch/minor dependency bump, copy, tests only | one, scope + correctness only, no report | 1 |
+| Normal | everything else, including purely additive migrations | one | 2 |
 
 - Features with several slices also get a light review after each slice except the last.
 - Big changes with several slices or a one-way decision get a plan review first.
-- Only Critical/Important findings trigger another pass, and later passes cover less.
+- Big changes always get a second pass with the two reviewers' lenses swapped. Beyond that, only Critical/Important findings trigger another pass, and it covers less.
+- When a slice has to be deployed before the next is safe, the loop ends there and the rest become follow-up PRs.
 - Serious findings still appearing at the limit means: split the change.
 
 ## Session scripts
@@ -68,7 +70,7 @@ First matching row wins: risk outranks size. feature-loop's own table is the aut
 **Bug fix**
 1. "Bug: <symptom, error, repro>. Debug it systematically."
 2. Check the failing test reproduces the bug before the fix lands.
-3. "Verify." Then "Review this." A fix beyond a couple of lines also gets the report first.
+3. It verifies and reviews by the same tiers as features. If it stops at the fix, say "Verify and review this."
 
 ## When a skill doesn't trigger
 

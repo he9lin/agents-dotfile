@@ -34,7 +34,13 @@ Before changing the code:
 
 - Make the smallest change that fixes the root cause, inside the scope of the bug (scope-contract). Related problems you found go to `FOLLOWUPS.md`.
 - Fix the cause, not the symptom: no silencing errors, no special-casing the failing input, no retries hiding a race.
-- Run the new test (now passing), the related test file, then verify-before-done.
+- Run the new test (now passing) and the related test file.
+
+## 6. Check and review
+
+- Apply the safety skills the fix calls for (table in feature-loop, "Plan and implement" step 2).
+- Run verify-before-done.
+- Pick a tier from feature-loop's table and review with its reviewers and pass limits. When feature-loop started this fix, it handles the review.
 
 ## Report
 

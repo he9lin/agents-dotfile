@@ -23,11 +23,11 @@ sed '1,/^<!-- begin -->$/d;/^<!-- end -->$/,$d' docs/agents/AGENTS-additions.md 
 ## Workflow
 
 - Non-trivial changes follow ~/.agents/WORKFLOW.md: clarify → scope → plan → implement → safety → verify → report → review → learn.
-- Trivial changes (1–2 lines, renames, formatting, patch/minor dependency bumps, copy, tests only) go implement → verify → one quick review. A change to how auth, money, tenant scoping or sensitive data is handled is never trivial.
+- Trivial changes (1–2 lines besides tests, renames, formatting, patch/minor dependency bumps, copy, tests only) go implement → verify → one quick review. A change to how auth, money, tenant scoping or sensitive data is handled is never trivial.
 
 ## Project facts
 
-Commands, database, flags, tenancy and sensitive-data rules live in each repo's docs/agents/PROJECT.md. Never assume them: read it, or create it with the project-profile skill.
+Commands, database, flags, tenancy and sensitive-data rules live in each repo's docs/agents/PROJECT.md. Read it before assuming any of them. If it's missing, infer what the change needs from manifests and CI, say what was inferred, and ask only what the repo can't answer.
 
 ## Skills guide
 

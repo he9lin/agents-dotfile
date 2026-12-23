@@ -16,7 +16,7 @@ Every non-trivial code change follows these stages. Each stage names the skill t
 
 ## Trivial changes
 
-A trivial change is 1–2 lines, a rename, formatting, a patch or minor dependency bump, copy, or tests only. It goes implement → verify → one quick review (scope and correctness) and skips the rest.
+A trivial change is 1–2 lines besides tests, a rename, formatting, a patch or minor dependency bump, copy, or tests only. It goes implement → verify → one quick review (scope and correctness) and skips the rest.
 
 Risk outranks size: a one-line change to how auth, money, tenant scoping or sensitive data is handled is not trivial. feature-loop's tier table is the authority.
 

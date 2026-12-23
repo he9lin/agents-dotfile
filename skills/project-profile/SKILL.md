@@ -1,6 +1,6 @@
 ---
 name: project-profile
-description: Create or update a project's docs/agents/PROJECT.md, the per-project facts that generic skills read (stack, commands, migration tool, database, feature flags, tenancy model, sensitive data, deploy and rollback). Use when PROJECT.md is missing, out of date, or a skill needs a project fact it doesn't have.
+description: Create or update a project's docs/agents/PROJECT.md, the per-project facts that generic skills read (stack, commands, migration tool, database, feature flags, tenancy model, sensitive data, deploy and rollback). Use when asked to profile a project, or when PROJECT.md is out of date. Not for the middle of a feature, where the agent infers what the change needs and suggests this skill afterwards.
 ---
 
 # Project Profile
