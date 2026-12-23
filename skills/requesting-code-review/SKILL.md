@@ -29,7 +29,7 @@ A lens is a focused part of the review-design checklist. Use lenses when the coo
 | Seat | Lenses |
 |---|---|
 | A: behaviour | Scope (checklist 1), requirements and correctness (2), edge cases and failure modes (retries, concurrency, partial failure, out-of-order events, time zones, rollback), integration across slices, modules and repositories |
-| B: design and safety | Types and boundaries via functional-design (4), simplicity (3), architecture (6), tests (7), security and data (tenancy-pii-guard, idempotency-check, migration-safety as applicable) |
+| B: design and safety | Types and boundaries via functional-design (4), simplicity (3), performance (5), architecture (6), tests (7), production safety (8) |
 
 Tell each reviewer its seat and lenses. Each still reports anything serious it notices outside its lenses, marked as such. With one seat, the reviewer applies the whole checklist, scope first. For a light per-slice review, ask only for scope and correctness.
 
@@ -53,7 +53,7 @@ Here availability means models selectable through the host's subagent mechanism;
 
 Give each reviewer original requirements, applicable instructions, absolute checkout paths, and the sibling review-design file path. Specify the baseline and full change scope: committed changes when requested, plus staged, unstaged, and untracked files as applicable. Default to all uncommitted changes. Do not create commits merely for review.
 
-Include actual verification results and limitations, but not the implementer's conversation, desired verdict, or the other reviewer's findings. Freeze edits while reviewers inspect the same snapshot. Run two reviews concurrently when supported; otherwise sequential fresh contexts without sharing findings.
+Include the implementation report when one exists, and actual verification results and limitations, but not the implementer's conversation, desired verdict, or the other reviewer's findings. Freeze edits while reviewers inspect the same snapshot. Run two reviews concurrently when supported; otherwise sequential fresh contexts without sharing findings.
 
 Require the review-design report. Reviewers must not edit or recursively launch reviewers. For terminal workers, retain output in a task-specific temporary report or captured transcript and verify process completion; partial output is not a completed review.
 

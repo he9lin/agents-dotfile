@@ -19,4 +19,4 @@ Skills in `~/.agents` are generic. Anything specific to one project lives in tha
 
 - Facts only. No principles or preferences; those belong in the generic skills.
 - Keep it under ~80 lines.
-- When another skill finds a fact missing or wrong, update PROJECT.md in the same change and mention it.
+- Keep PROJECT.md edits out of feature diffs. When another skill finds a fact missing or wrong, use the correct value, tell the user, and update PROJECT.md as its own change (or add it to `FOLLOWUPS.md`).

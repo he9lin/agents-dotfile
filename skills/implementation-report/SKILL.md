@@ -1,6 +1,6 @@
 ---
 name: implementation-report
-description: After implementing and verifying a non-trivial change, write a review report with the scope, key decisions, diagrams, risks and the few places a human should look, so reviewers don't have to read every line. Use at the end of feature-loop, before requesting review, or when asked for "the report".
+description: After implementing and verifying a non-trivial change, write a review report with the scope, key decisions, diagrams, risks and the few places a human should look, so reviewers don't have to read every line. Use after verification and before requesting review (feature-loop does this before its first pass), or when asked for "the report".
 ---
 
 # Implementation Report
@@ -9,7 +9,7 @@ The reader is a busy engineer who will not read every line. Tell them what chang
 
 ## When
 
-Run after verify-before-done passes, for any non-trivial change: new behaviour, more than ~50 changed lines of logic, a migration, a new job/webhook/integration, or anything touching auth, tenancy, money or sensitive data. Skip for trivial changes and say "Report skipped: trivial change".
+Run after verify-before-done and before the first review, so reviewers can check the change against it. Update it after each round of repairs. Write one for every change in feature-loop's Normal and Big or risky tiers. Skip it for the Trivial tier and say "Report skipped: trivial change".
 
 ## Gather
 

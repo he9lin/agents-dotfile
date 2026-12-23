@@ -6,9 +6,9 @@ How and when to use the coding skills in `~/.agents`. Stages are defined in [WOR
 
 | Situation | Say | What runs |
 |---|---|---|
-| New feature, non-trivial | "Implement <feature> with feature-loop." | feature-loop: clarify + scope contract → functional-design plan → slices (light review each) → verify → implementation report → review passes by tier → deliver |
+| New feature, non-trivial | "Implement <feature> with feature-loop." | feature-loop: clarify + scope contract → functional-design plan → slices, test first (light review between slices) → safety skills → verify → implementation report → review passes by tier → deliver |
 | Bug fix | "Bug: <symptom, error, how to reproduce>. Debug it systematically." | systematic-debugging (failing test first) → verify-before-done → report only if non-trivial |
-| Small change (1–2 lines, rename, copy, deps) | "Small change: <what>. Just verify." | scope-contract rule → implement → verify-before-done → one quick review if wanted |
+| Small change (1–2 lines, rename, copy, patch/minor deps) | "Small change: <what>. Verify and do a quick review." | implement → verify-before-done → one quick review (scope and correctness) |
 | Touches the schema | (add to any flow) "Check migration safety." | migration-safety |
 | Job, webhook, scheduled task, external call | "Check idempotency." | idempotency-check |
 | Customer data, queries, exports, logging, AI calls | "Check tenancy and PII." | tenancy-pii-guard |
@@ -18,7 +18,7 @@ How and when to use the coding skills in `~/.agents`. Stages are defined in [WOR
 | New repo, or first time in one | "Profile this project." | project-profile → docs/agents/PROJECT.md |
 | After reviews, or a colleague caught something | "Learn from this review." | learn-from-review |
 
-Safety skills usually trigger on their own when the change matches. For the important stages (scope, verify, report, review), say the phrase anyway.
+feature-loop applies the safety skills the change needs, and reviewers check for skipped ones. Outside feature-loop they rely on triggering, so say the phrase.
 
 ## Skills
 
@@ -35,22 +35,27 @@ Safety skills usually trigger on their own when the change matches. For the impo
 | flag-and-rollback | user-visible or risky change | "Put it behind a flag." | flag, rollback plan, cleanup follow-up |
 | idempotency-check | jobs, webhooks, retries, external calls | "Check idempotency." | answers + run-twice test |
 | tenancy-pii-guard | queries, endpoints, exports, logging over user data | "Check tenancy and PII." | checklist + cross-tenant test |
-| implementation-report | end of non-trivial work | "Write the report." | docs/reports/…md, PR description |
+| implementation-report | after verifying, before the first review | "Write the report." | docs/reports/…md, PR description |
 | requesting-code-review + review-design | review requests; feature-loop passes | "Review this." / "Two reviewers." | findings by severity, verdict |
 | learn-from-review | after reviews; human caught a miss | "Learn from this." | FINDINGS.md entries, proposed rule diffs |
 | improve-codebase-architecture | manual only | "/improve-codebase-architecture" | HTML report of deepening opportunities |
 | show-me | manual only | "/show-me" | small visual explanation |
-| ub-mode | manual only | "/ub-mode" | work → right → practice discipline (scope-contract wins on redesigns) |
+| ub-mode | meant for "/ub-mode", but can trigger on its own when writing code | "/ub-mode" | work → right → practice discipline. scope-contract wins on redesigns; your push rules win over its "push to the main line" |
 
 ## Review tiers (feature-loop)
 
-| Tier | When | Review |
-|---|---|---|
-| Trivial | 1–2 lines, rename, formatting, deps, copy, tests only | one pass, one reviewer, scope + correctness, no report |
-| Normal | most features and fixes | light review per slice; 2 passes (max 3), one reviewer each |
-| Big or risky | schema, money, auth, tenancy, sensitive data, new integration, many slices | plan review first; light review per slice; 3 passes (max 4), two seats split by lens |
+First matching row wins: risk outranks size. feature-loop's own table is the authority.
 
-Only Critical/Important findings trigger another pass. Later passes narrow to prior findings, repair changes and the lenses that found problems. Hitting the cap with serious findings still appearing means: split the change.
+| Tier | When | Reviewers per pass | Most passes |
+|---|---|---|---|
+| Big or risky | any size: changes how auth, money, tenant scoping or sensitive data is handled, a migration, a new integration; or an architectural or many-module change | two, split by lens | 3 |
+| Trivial | 1–2 lines, rename, formatting, patch/minor dependency bump, copy, tests only | one, scope + correctness only, no report | 1 |
+| Normal | everything else | one | 2 |
+
+- Features with several slices also get a light review after each slice except the last.
+- Big changes with several slices or a one-way decision get a plan review first.
+- Only Critical/Important findings trigger another pass, and later passes cover less.
+- Serious findings still appearing at the limit means: split the change.
 
 ## Session scripts
 
@@ -63,7 +68,7 @@ Only Critical/Important findings trigger another pass. Later passes narrow to pr
 **Bug fix**
 1. "Bug: <symptom, error, repro>. Debug it systematically."
 2. Check the failing test reproduces the bug before the fix lands.
-3. "Verify." Ask for a review if the fix touched more than a couple of lines.
+3. "Verify." Then "Review this." A fix beyond a couple of lines also gets the report first.
 
 ## When a skill doesn't trigger
 

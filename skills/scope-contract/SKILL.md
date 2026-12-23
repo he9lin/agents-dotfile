@@ -37,6 +37,8 @@ List every changed file and hunk. For each one outside IN SCOPE:
 - revert it, or
 - justify it in one line: why the task cannot work without it.
 
+Records this workflow asks for are not scope violations: `FOLLOWUPS.md` entries, the implementation report, and `CONTEXT.md` or ADR updates for terms and decisions in this change. Corrections to `docs/agents/PROJECT.md` are a separate change.
+
 Move every reverted idea into `FOLLOWUPS.md`. Report the result in the scope section of the implementation report.
 
 ## FOLLOWUPS.md

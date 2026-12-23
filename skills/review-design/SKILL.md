@@ -20,6 +20,7 @@ Act as an adversary to the implementation's assumptions, not to its author. Seek
 5. Performance: avoidable copies, nested loops, repeated database reads, or costs demonstrated by plausible workloads.
 6. Architecture: clean separation, existing helpers and conventions, or a workaround hiding a deeper design problem? Name redesign opportunities boldly, but as optional suggestions for a separate change (`FOLLOWUPS.md`), never as required for this one unless the request cannot be met without them.
 7. Tests and readiness: tests exercise real behavior, relevant integration coverage, compatibility and migration risks, and compliance across code, tests, database, and UI. Verify reported checks; never claim a test ran when it did not.
+8. Production safety: apply the skills the change calls for, whether or not the author did: migration-safety (schema or data changes), idempotency-check (jobs, webhooks, retries, external calls), tenancy-pii-guard (user data), flag-and-rollback (user-visible or risky behavior). A needed one that was skipped is a finding.
 
 Review read-only: do not edit code, change Git state, commit, or perform externally mutating actions. Request an isolated test environment if verification would mutate the checkout or shared services. A fix request belongs to the coordinator, not this review seat.
 
