@@ -47,8 +47,8 @@ Precedence: explicit task choice, explicit project configuration, host-specific 
 
 ## Plan and implement
 
-1. Read the feature requirements, surrounding code, and nearby reusable helpers. State assumptions, acceptance criteria, exclusions, and the verification approach. Ask about material ambiguities rather than inventing requirements.
-2. Apply functional-design Planning Mode, including the required candidate-domain hunt, skips, and design outputs for retained candidates. Preserve its least-power guidance for CRUD and one-off glue.
+1. Read the feature requirements, surrounding code, and nearby reusable helpers. State assumptions, acceptance criteria, exclusions, and the verification approach. Ask about material ambiguities rather than inventing requirements. Write a scope contract with the scope-contract skill; the exclusions become its OUT OF SCOPE. Take verification commands from the project's `docs/agents/PROJECT.md`; if it is missing, use project-profile.
+2. Apply functional-design Planning Mode, including the required candidate-domain hunt, skips, and design outputs for retained candidates. Preserve its least-power guidance for CRUD and one-off glue. Then split the plan into vertical slices: each one end-to-end, independently verifiable, small (aim for under ~300 changed lines), and ideally one commit. Order slices so each can ship on its own, behind a flag if needed. Flag slices that need an ADR (domain-modeling). Plan the slices inside the scope contract; anything outside it goes to `FOLLOWUPS.md`.
 3. Proceed with implementation when authorized; do not invent a separate plan-approval gate. Establish the required branch/worktree before launching the implementation worker. Give it the approved scope, plan, acceptance criteria, and verification commands. Have it apply functional-design to the code and tests and report its changes and check results to the main agent.
 4. Run the smallest relevant checks first. Have the implementation worker correct failures before requesting review. If checks cannot run, retain the exact limitation in the review packet and final report; do not label the change verified.
 
@@ -90,7 +90,7 @@ Run repair/review passes sequentially; never edit while reviewers inspect the fi
 
 Give the reviewer:
 
-- Original requirements, acceptance criteria, exclusions, and current plan.
+- Original requirements, acceptance criteria, exclusions, the scope contract, and current plan.
 - Repository map with absolute worktree locations, per-repository baselines and instructions, cross-repository contracts/dependencies, and paths to both dependency skills.
 - A precise baseline and change scope covering the entire feature: tracked edits, staged edits, and untracked/new files. Never review only the latest repair when earlier feature changes still matter. Do not create commits merely to establish a baseline.
 - Actual verification results and known limitations.
