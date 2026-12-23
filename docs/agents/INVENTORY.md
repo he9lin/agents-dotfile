@@ -37,3 +37,9 @@ Snapshot taken for the upgrade (docs/upgrade-plan.md, Phase 0). Update it when s
 4. **Vague or overlapping triggers.** None severe. feature-loop and requesting-code-review both describe reviewer selection, but feature-loop defers to requesting-code-review explicitly, which is fine.
 5. **No vendor-specific skill features** beyond `agents/openai.yaml` metadata (harmless for other agents) and `disable-model-invocation` (ignored by agents that don't support it).
 6. **Not checked:** skills loaded from other locations (`~/.claude/skills`, `~/.codex`, `~/.cursor`, `~/.gemini`), because those folders weren't available to this session. Check them manually for duplicates of these skills.
+
+## Phase 5 audit
+
+- **Genericity:** no project names, hosts, database sizes or hard-coded commands in the skills. Domain examples in functional-design's references (appointments, invoices, payments) are generic illustrations, not project facts. Stack-specific advice lives only in `references/` files (migration-safety: postgres, ecto; functional-design: property-testing library table).
+- **Triggers:** examples for every coding-flow skill are in `docs/agents/TRIGGERS.md`.
+- **Not done here:** a dry run on a real feature (needs a project session) and slimming `AGENTS.md` (protected; see AGENTS-additions.md). Do both by hand.
