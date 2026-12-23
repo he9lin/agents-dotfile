@@ -22,6 +22,19 @@ Honor explicit model/harness choices first. Otherwise use this preference order,
 
 Default to one reviewer. "Two reviewers" means two fresh contexts reviewing the same scope independently, not two sequential repair passes. Select distinct reviewer families, preferably both different from the implementer. Announce each selected model, harness, and fallback before launch. Unknown implementer/model identity requires clarification, not a claim of independence.
 
+## Lenses
+
+A lens is a focused part of the review-design checklist. Use lenses when the coordinating workflow asks for more than one reviewer seat (feature-loop's Big tier), so seats don't duplicate each other's blind spots.
+
+| Seat | Lenses |
+|---|---|
+| A: behaviour | Scope (checklist 1), requirements and correctness (2), edge cases and failure modes (retries, concurrency, partial failure, out-of-order events, time zones, rollback), integration across slices, modules and repositories |
+| B: design and safety | Types and boundaries via functional-design (4), simplicity (3), architecture (6), tests (7), security and data (tenancy-pii-guard, idempotency-check, migration-safety as applicable) |
+
+Tell each reviewer its seat and lenses. Each still reports anything serious it notices outside its lenses, marked as such. With one seat, the reviewer applies the whole checklist, scope first. For a light per-slice review, ask only for scope and correctness.
+
+Every reviewer gets the implementation report when one exists, and must flag anything the change does that the report doesn't mention.
+
 ## Route by environment
 
 **Inside Rex:** load the `rex` skill and verify the current pane/session; stale `REX_BLOCK` or an installed Rex binary is insufficient. Each reviewer must use a different family from the implementer, and two reviewers must differ from each other. Launch each through its provider-native harness in a separate new pane in the main agent's tab, with explicit checkout, label, and focus preserved. Preserve session names and existing panes. Inspect layout first; split below when another column would exceed three. Record returned pane IDs.

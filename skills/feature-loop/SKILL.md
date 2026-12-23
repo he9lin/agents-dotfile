@@ -11,7 +11,11 @@ Coordinate feature delivery using the existing functional-design and review-desi
 
 - Read applicable AGENTS.md and repository instructions. Preserve their worktree, permissions, verification, commit, and push requirements. This workflow grants no additional external-action permissions.
 - Locate functional-design from the available skill catalog. Read the local review-design and requesting-code-review from the rules file's symlink-resolved sibling skills directory, not a cached same-named skill. Follow their referenced procedures rather than weakening them here. If a dependency is missing, stop and report it.
-- Default to two review passes; accept an explicit limit of one to three. A pass means one review of the current change, not one finding or repair.
+- Pick a review tier from the change, and say which (the user may override):
+  - **Trivial** (1–2 lines, rename, formatting, deps, copy, tests only): one pass, one reviewer, scope and correctness only. Skip the implementation report.
+  - **Normal**: default two passes, limit three. One reviewer per pass with the full review-design checklist.
+  - **Big or risky** (schema/migrations, money, auth, tenancy or sensitive data, new external integration, several slices, new domain behaviour): review the plan before implementation (one reviewer: scope, domain/types, simplicity, edge cases), then default three passes, limit four, with two reviewer seats per pass split by lens (requesting-code-review, "Lenses").
+  An explicit pass limit from the user wins. A pass means one review of the current change, not one finding or repair.
 - Use the local requesting-code-review skill for reviewer selection, Rex routing, dual-review requests, and disclosed non-Rex fallback. Its review-specific rules take precedence over worker routing below. Do not claim model independence merely because a fresh agent was created.
 - For implementation and repair workers, use Visible worker panes when Rex can open a pane; otherwise use supported delegation and report the limitation. For reviewers, always use requesting-code-review, including its stricter Rex failure handling.
 
@@ -50,7 +54,8 @@ Precedence: explicit task choice, explicit project configuration, host-specific 
 1. Read the feature requirements, surrounding code, and nearby reusable helpers. State assumptions, acceptance criteria, exclusions, and the verification approach. Ask about material ambiguities rather than inventing requirements. Write a scope contract with the scope-contract skill; the exclusions become its OUT OF SCOPE. Take verification commands from the project's `docs/agents/PROJECT.md`; if it is missing, use project-profile.
 2. Apply functional-design Planning Mode, including the required candidate-domain hunt, skips, and design outputs for retained candidates. Preserve its least-power guidance for CRUD and one-off glue. Then split the plan into vertical slices: each one end-to-end, independently verifiable, small (aim for under ~300 changed lines), and ideally one commit. Order slices so each can ship on its own, behind a flag if needed. Flag slices that need an ADR (domain-modeling). Plan the slices inside the scope contract; anything outside it goes to `FOLLOWUPS.md`.
 3. Proceed with implementation when authorized; do not invent a separate plan-approval gate. Establish the required branch/worktree before launching the implementation worker. Give it the approved scope, plan, acceptance criteria, and verification commands. Have it apply functional-design to the code and tests and report its changes and check results to the main agent.
-4. Run the smallest relevant checks first. Have the implementation worker correct failures before requesting review. If checks cannot run, retain the exact limitation in the review packet and final report; do not label the change verified.
+4. Implement slice by slice. For features with more than one slice, after each slice run its checks and a light review (one fresh reviewer, scope and correctness only, no repair loop beyond fixing what it finds). These light reviews don't count as passes; the full passes still review the whole feature at the end.
+5. Run the smallest relevant checks first, then verify-before-done. Have the implementation worker correct failures before requesting review. If checks cannot run, retain the exact limitation in the review packet and final report; do not label the change verified.
 
 ## Visible worker panes
 
@@ -111,10 +116,16 @@ For every finding, record one disposition: fixed (with evidence), declined (with
 
 Delegate fixes to an implementation worker. After fixes, rerun affected checks and request the next review on the complete updated feature. Declined findings may be challenged by the reviewer; do not hide them or treat them as resolved by assertion.
 
+Only Critical and Important findings justify another pass. Minor findings and optional suggestions are dispositioned once and never trigger a pass on their own. A finding that repeats one already declined with a reason is not new unless the reviewer brings new evidence.
+
+Later passes narrow: the reviewer still receives the whole feature scope, but is asked to (1) verify the prior findings' dispositions, (2) review the repair changes and their direct callers in depth, and (3) apply only the lenses that produced Critical or Important findings in the previous pass. Only the first pass is a full sweep. Rotate reviewer families between passes when more than one is available.
+
 Stop early when the current pass has no actionable findings, prior material findings are resolved or explicitly dispositioned, and required verification passes. Otherwise continue until the configured pass limit.
+
+If the limit is reached and Critical or Important findings keep appearing, treat that as a signal that the change is too big or the design is unsettled: say so and propose how to split it, instead of asking for more passes.
 
 At the limit, a final repair may be made and checked, but identify it as not re-reviewed. Do not start an extra review pass, relabel unresolved findings as clean, or continue an unbounded repair loop. Stop and report unresolved findings, conflicting advice, repeated failures, or required user decisions candidly. A reviewer timeout or launch failure is not a clean review and must not consume silent retries indefinitely.
 
 ## Deliver
 
-Report each repository/worktree/branch and its changed scope, cross-repository integration status, implemented behavior, checks and actual results, implementer/reviewer model identities, number of completed review passes, important finding dispositions, and remaining risks or unreviewed final edits. Include screenshots/demo evidence when the feature or project requires it. Do not report success unless the requested behavior was verified. Follow existing human approval rules; never commit, push, or publish merely because the loop completed.
+Write the implementation report with the implementation-report skill (skip it for trivial changes), and give it to reviewers in every pass. Then report each repository/worktree/branch and its changed scope, cross-repository integration status, implemented behavior, checks and actual results, implementer/reviewer model identities, number of completed review passes, important finding dispositions, and remaining risks or unreviewed final edits. Include screenshots/demo evidence when the feature or project requires it. Do not report success unless the requested behavior was verified. Follow existing human approval rules; never commit, push, or publish merely because the loop completed.

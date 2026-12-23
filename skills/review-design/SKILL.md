@@ -7,7 +7,7 @@ description: Use when assigned an independent code review, or when the user asks
 
 If coordinating a user request, first use the sibling `requesting-code-review/SKILL.md` to launch independent reviewers. If already dispatched as a reviewer, perform this checklist yourself; do not launch more reviewers.
 
-Review against original requirements, applicable AGENTS.md, and local instructions. Default to uncommitted changes, including staged and new files. Read surrounding code and trace changed behavior, not just the diff.
+Review against original requirements, applicable AGENTS.md, and local instructions. When an implementation report exists, flag anything the change does that the report doesn't mention. If you were assigned a seat or lenses (requesting-code-review), focus on those and mark anything serious outside them as such. Default to uncommitted changes, including staged and new files. Read surrounding code and trace changed behavior, not just the diff.
 
 Act as an adversary to the implementation's assumptions, not to its author. Seek concrete counterexamples and regressions. Do not manufacture objections, impose a finding quota, or treat hypothetical rare cases as mandatory requirements.
 
