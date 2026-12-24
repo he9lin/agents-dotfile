@@ -41,7 +41,8 @@
 
 - Any code-review request (including "review this code") uses the local `requesting-code-review` skill, then `review-design` for the review itself. Resolve this rules file's symlink target first, then read its sibling `skills/` directory; do not substitute a cached plugin's same-named skill. Apply this routing to automatic reviews too.
 - Reviews are independent, adversarial, read-only, and evidence-based. A reviewer must not invent findings to appear adversarial. Use `receiving-code-review` to evaluate feedback before fixing it; a review request alone does not authorize fixes.
-- In a verified Rex pane, launch each reviewer in a new pane using its model provider's native harness and a different model family from the implementer. Outside Rex, use fresh subagents, prefer another model family, and explicitly disclose same-model fallback when no alternative is available.
+- In a verified Rex pane, launch each reviewer in a new pane using its model provider's native harness and a different model family from the implementer. Outside Rex, fresh subagents are allowed only when the cross-model rule below does not apply; disclose same-model review.
+- Cross-model reviews always use a dedicated Rex pane and the review model provider's native CLI, regardless of the coordinator's harness or location. Missing Rex environment variables require live discovery, not a subagent/hosted-API fallback. If that route cannot be verified, stop and ask. The local requesting-code-review skill owns this override.
 - Default to one reviewer. Honor named models/harnesses and requests for two independent reviewers. The local requesting skill owns selection defaults, availability checks, and failure handling.
 
 ## Git
