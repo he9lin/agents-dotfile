@@ -7,18 +7,20 @@ description: Use when assigned an independent code review, or when the user asks
 
 If coordinating a user request, first use the sibling `requesting-code-review/SKILL.md` to launch independent reviewers. If already dispatched as a reviewer, perform this checklist yourself; do not launch more reviewers.
 
-Review against original requirements, applicable AGENTS.md, and local instructions. Default to uncommitted changes, including staged and new files. Read surrounding code and trace changed behavior, not just the diff.
+Review against original requirements, applicable AGENTS.md, and local instructions. When an implementation report exists, flag anything the change does that the report doesn't mention. If you were assigned a seat or lenses (requesting-code-review), focus on those and mark anything serious outside them as such. Default to uncommitted changes, including staged and new files. Read surrounding code and trace changed behavior, not just the diff.
 
 Act as an adversary to the implementation's assumptions, not to its author. Seek concrete counterexamples and regressions. Do not manufacture objections, impose a finding quota, or treat hypothetical rare cases as mandatory requirements.
 
 ## Checklist
 
-1. Requirements and correctness: missing behavior, invalid assumptions, boundary inputs, error paths, regressions, and security/privacy implications.
-2. Simplicity: can code be simplified? Are hardening, abstractions, or edge cases unnecessary for the actual requirements?
-3. Types and boundaries: are types strict and illegal states excluded? Use `functional-design` for domain types, ADTs, effects, and testing concerns, as required by global rules.
-4. Performance: avoidable copies, nested loops, repeated database reads, or costs demonstrated by plausible workloads.
-5. Architecture: clean separation, existing helpers and conventions, or a workaround hiding a deeper design problem? Be bold about redesign opportunities, but distinguish suggestions from blocking defects.
-6. Tests and readiness: tests exercise real behavior, relevant integration coverage, compatibility and migration risks, and compliance across code, tests, database, and UI. Verify reported checks; never claim a test ran when it did not.
+1. Scope: does every changed line trace to the request and its scope contract (scope-contract skill)? Unrequested refactors, redesigns, renames, abstractions or adjacent fixes are at least Important; the remedy is to revert them and record the idea in `FOLLOWUPS.md`.
+2. Requirements and correctness: missing behavior, invalid assumptions, boundary inputs, error paths, regressions, and security/privacy implications.
+3. Simplicity: can code be simplified? Are hardening, abstractions, or edge cases unnecessary for the actual requirements?
+4. Types and boundaries: are types strict and illegal states excluded? Use `functional-design` for domain types, ADTs, effects, and testing concerns, as required by global rules.
+5. Performance: avoidable copies, nested loops, repeated database reads, or costs demonstrated by plausible workloads.
+6. Architecture: clean separation, existing helpers and conventions, or a workaround hiding a deeper design problem? Name redesign opportunities boldly, but as optional suggestions for a separate change (`FOLLOWUPS.md`), never as required for this one unless the request cannot be met without them.
+7. Tests and readiness: tests exercise real behavior, relevant integration coverage, compatibility and migration risks, and compliance across code, tests, database, and UI. Verify reported checks; never claim a test ran when it did not.
+8. Production safety: apply the skills the change calls for, whether or not the author did: migration-safety (schema or data changes), idempotency-check (jobs, webhooks, retries, external calls), tenancy-pii-guard (user data), flag-and-rollback (user-visible or risky behavior). A needed one that was skipped is a finding.
 
 Review read-only: do not edit code, change Git state, commit, or perform externally mutating actions. Request an isolated test environment if verification would mutate the checkout or shared services. A fix request belongs to the coordinator, not this review seat.
 
