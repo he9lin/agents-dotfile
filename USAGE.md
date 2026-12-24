@@ -8,7 +8,7 @@ How and when to use the coding skills in `~/.agents`. Stages are defined in [WOR
 |---|---|---|
 | New feature, non-trivial | "Implement <feature> with feature-loop." | feature-loop: clarify + scope contract → functional-design plan → slices, test first (light review between slices) → safety skills → verify → implementation report → review passes by tier → deliver |
 | Bug fix | "Bug: <symptom, error, how to reproduce>. Debug it systematically." | systematic-debugging (failing test first) → safety skills → verify-before-done → report unless trivial → review by tier |
-| Small change (1–2 lines, rename, copy, patch/minor deps) | "Small change: <what>. Verify and do a quick review." | implement → verify-before-done → one quick review (scope and correctness) |
+| Trivial change (per feature-loop's risk-first tier table) | "Small change: <what>. Verify and do a quick review." | implement → applicable safety skills → verify-before-done → one quick review (scope and correctness); safety evidence in the review packet and final handoff |
 | Touches the schema | (add to any flow) "Check migration safety." | migration-safety |
 | Job, webhook, scheduled task, external call | "Check idempotency." | idempotency-check |
 | Customer data, queries, exports, logging, AI calls | "Check tenancy and PII." | tenancy-pii-guard |
@@ -37,7 +37,7 @@ feature-loop applies the safety skills the change needs, and reviewers check for
 | tenancy-pii-guard | queries, endpoints, exports, logging over user data | "Check tenancy and PII." | checklist + cross-tenant test |
 | implementation-report | after verifying, before the first review | "Write the report." | docs/reports/…md, PR description |
 | requesting-code-review + review-design | review requests; feature-loop passes | "Review this." / "Two reviewers." | findings by severity, verdict |
-| learn-from-review | after reviews; human caught a miss | "Learn from this." | FINDINGS.md entries, proposed rule diffs |
+| learn-from-review | after reviews; human caught a miss | "Learn from this." | project-local docs/agents/FINDINGS.md entries, proposed rule diffs; read-only reviews return proposals without writing |
 | codebase-design | designing or reshaping a module's interface | "Use codebase-design." | interface options, deep-module vocabulary |
 | improve-codebase-architecture | manual only | "/improve-codebase-architecture" | HTML report of deepening opportunities |
 | show-me | manual only | "/show-me" | small visual explanation |
@@ -45,13 +45,7 @@ feature-loop applies the safety skills the change needs, and reviewers check for
 
 ## Review tiers (features and bug fixes)
 
-First matching row wins: risk outranks size. feature-loop's own table is the authority.
-
-| Tier | When | Reviewers per pass | Most passes |
-|---|---|---|---|
-| Big or risky | any size: changes how auth, money, tenant scoping or sensitive data is handled; a migration that rewrites, backfills, constrains or drops existing data; a new integration; an architectural or many-module change | two, split by lens | 3 (at least 2) |
-| Trivial | 1–2 lines besides tests, rename, formatting, patch/minor dependency bump, copy, tests only | one, scope + correctness only, no report | 1 |
-| Normal | everything else, including purely additive migrations | one | 2 |
+Use [feature-loop's review-tier table](skills/feature-loop/SKILL.md#setup), first matching row wins: risk outranks size. It is authoritative for features, bug fixes and cleanup. Applicable safety checks are never skipped for size; Trivial changes put safety evidence in the review packet and final handoff rather than a separate report.
 
 - Features with several slices also get a light review after each slice except the last.
 - Big changes with several slices or a one-way decision get a plan review first.

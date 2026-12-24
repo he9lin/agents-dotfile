@@ -13,7 +13,7 @@ Act as an adversary to the implementation's assumptions, not to its author. Seek
 
 ## Checklist
 
-1. Scope: does every changed line trace to the request and its scope contract (scope-contract skill)? Unrequested refactors, redesigns, renames, abstractions or adjacent fixes are at least Important; the remedy is to revert them and record the idea in `FOLLOWUPS.md`.
+1. Scope: does every task-owned changed line trace to the request and its scope contract (scope-contract skill)? Cleanup may be project-wide when explicitly requested. Unrequested refactors, redesigns, renames, abstractions or adjacent fixes are at least Important; recommend that the authorized implementer revert only task-introduced out-of-scope edits, preserving pre-existing user work. Return proposed `FOLLOWUPS.md` entries in the review report; do not write them.
 2. Requirements and correctness: missing behavior, invalid assumptions, boundary inputs, error paths, regressions, and security/privacy implications.
 3. Simplicity: can code be simplified? Are hardening, abstractions, or edge cases unnecessary for the actual requirements?
 4. Types and boundaries: are types strict and illegal states excluded? Use `functional-design` for domain types, ADTs, effects, and testing concerns, as required by global rules.

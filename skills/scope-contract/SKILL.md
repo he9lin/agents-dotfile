@@ -23,18 +23,20 @@ DONE WHEN: <testable statements>
 
 Keep IN SCOPE as narrow as the request allows. When the request is ambiguous about scope, ask; do not pick the bigger reading.
 
+Cleanup follows the request: a feature request permits feature-local cleanup; an explicit project-wide cleanup request permits project-wide cleanup. Record the starting state, including pre-existing tracked and untracked changes, so task changes can be distinguished from user work.
+
 ## 2. While implementing
 
-- Don't refactor, rename, reformat, redesign or "fix" adjacent code, even if it looks wrong.
+- Don't refactor, rename, reformat, redesign or "fix" code outside the requested scope, even if it looks wrong.
 - Don't add abstractions, configurability, dependencies, or handling for cases that cannot happen, unless the request needs them.
 - Match the existing style of the code you touch. New domain concepts you add still follow functional-design.
-- Spotted a real problem outside scope? Append it to `FOLLOWUPS.md` (format below) and keep going.
+- Spotted a real problem outside scope during authorized implementation? Append it to `FOLLOWUPS.md` (format below) and keep going. In read-only reviews, return proposed follow-ups in the review report instead; do not write files.
 - If the request cannot be done without leaving scope (the code you must change is broken in a way that blocks the task), stop and say so: what is blocking, the smallest change that unblocks it, and whether it should be a separate change first.
 
 ## 3. Check the diff (after implementing)
 
-List every changed file and hunk. For each one outside IN SCOPE:
-- revert it, or
+Compare task changes against the recorded starting state, including new files. Preserve pre-existing user changes; ask if they conflict with the requested cleanup or ownership is unclear. List each task-owned changed file and hunk. For each one outside IN SCOPE:
+- revert only the changes introduced by this task, or
 - justify it in one line: why the task cannot work without it.
 
 Work an applicable safety skill requires (a flag, a backfill, an idempotency guard, a cross-tenant test) is in scope: list it in IN SCOPE when planning. Records this workflow asks for are not scope violations either: `FOLLOWUPS.md` entries, the implementation report, and `CONTEXT.md` or ADR updates for terms and decisions in this change. Corrections to `docs/agents/PROJECT.md` are a separate change.

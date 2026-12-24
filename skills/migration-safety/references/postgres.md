@@ -11,7 +11,7 @@
 | Unique constraint | `CREATE UNIQUE INDEX CONCURRENTLY`, then `ADD CONSTRAINT … UNIQUE USING INDEX` | `ADD CONSTRAINT … UNIQUE` directly |
 
 Also:
-- Set a `lock_timeout` (e.g. a few seconds) for ordinary DDL so a blocked migration fails fast instead of queueing every query behind it. Don't set it for concurrent index builds: they wait by design, and a timeout leaves an INVALID index.
+- Set a `lock_timeout` (e.g. a few seconds) for ordinary DDL so a blocked migration fails fast instead of queueing every query behind it. Don't set it for concurrent index builds: they wait by design, and a timeout can leave an INVALID index.
 - `CREATE INDEX CONCURRENTLY` waits for older open transactions, including read-only ones on other tables. Check for any long-running transaction first.
 - `VALIDATE CONSTRAINT` scans the table but doesn't block reads or writes, and ordinary open writes don't block it. It does conflict with other schema changes, `VACUUM` and concurrent index builds on the same table.
-- A failed `CREATE INDEX CONCURRENTLY` leaves an INVALID index; drop it and retry.
+- A failed `CREATE INDEX CONCURRENTLY` can leave an INVALID index, but an early failure (such as a name collision) may leave an existing valid index untouched. Inspect the error and catalog state first: confirm the exact schema/table, index definition, validity and that it belongs to the failed attempt before proposing cleanup. An invalid unique index may still enforce uniqueness. Give the operator targeted recovery instructions for manual execution; never automatically drop an index or rerun the migration.
