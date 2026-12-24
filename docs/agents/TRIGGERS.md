@@ -16,6 +16,6 @@ For each skill in the coding flow: requests that should trigger it, and similar 
 | flag-and-rollback | New user-facing feature; changing pricing or notification behaviour | Pure refactor; restoring intended behaviour in a bug fix |
 | idempotency-check | New background job, webhook handler, scheduled task, payment or SMS call; one-line retryable job change (safety evidence still required) | Read-only endpoint; pure function |
 | tenancy-pii-guard | New query/endpoint/export over customer data; adding logging around user records; sending data to an AI API | Internal tooling with no user data; single-tenant project with no sensitive data |
-| implementation-report | Non-trivial change verified and about to be reviewed; "write the report" | Trivial change; work still failing verification |
+| implementation-report | Non-trivial change verified and about to be reviewed; "write the report"; "upload this PR/feature/update report to AWS"; "generate an HTML video-verification report and upload the recordings" | Trivial change; generic file backups; work still failing verification; writing a report alone does not authorize uploading |
 | requesting-code-review / review-design | "Review this"; feature-loop review passes; per-slice light review | Self-check while still implementing |
 | learn-from-review | After review passes finish; "my colleague found X the agents missed"; "learn from this" (write in the active project's worktree; read-only reviews return proposed entries) | Mid-review, before findings are dispositioned |

@@ -35,13 +35,23 @@ feature-loop applies the safety skills the change needs, and reviewers check for
 | flag-and-rollback | user-visible or risky change | "Put it behind a flag." | flag, rollback plan, cleanup follow-up |
 | idempotency-check | jobs, webhooks, retries, external calls | "Check idempotency." | answers + run-twice test |
 | tenancy-pii-guard | queries, endpoints, exports, logging over user data | "Check tenancy and PII." | checklist + cross-tenant test |
-| implementation-report | after verifying, before the first review | "Write the report." | docs/reports/…md, PR description |
+| implementation-report | after verifying, before the first review; explicit PR/feature/update/video-verification report upload | "Write the report." / "Upload this HTML verification report with diagrams and recordings to AWS." | docs/reports/…md, PR description; opt-in public HTML with approved video assets on S3 |
 | requesting-code-review + review-design | review requests; feature-loop passes | "Review this." / "Two reviewers." | findings by severity, verdict |
 | learn-from-review | after reviews; human caught a miss | "Learn from this." | project-local docs/agents/FINDINGS.md entries, proposed rule diffs; read-only reviews return proposals without writing |
 | codebase-design | designing or reshaping a module's interface | "Use codebase-design." | interface options, deep-module vocabulary |
 | improve-codebase-architecture | manual only | "/improve-codebase-architecture" | HTML report of deepening opportunities |
 | show-me | manual only | "/show-me" | small visual explanation |
 | ub-mode | meant for "/ub-mode", but can trigger on its own when writing code | "/ub-mode" | work → right → practice discipline. scope-contract wins on redesigns; your push rules win over its "push to the main line" |
+
+### Optional report uploads
+
+`implementation-report` works across projects. On an explicit upload request,
+project hosting documentation overrides the user's shared
+`~/.config/agent-reports/hosting.json` defaults (account, region, bucket, base_url;
+never credentials). Shared uploads use a verified project slug as their top-level
+folder, followed by `pr/`, `features/`, or `updates/`. Videos can be embedded in
+the HTML report with explicitly approved companion assets. Local reports remain
+the default; shared hosting configuration is not automatic publication consent.
 
 ## Review tiers (features and bug fixes)
 

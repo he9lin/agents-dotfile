@@ -1,6 +1,6 @@
 ---
 name: implementation-report
-description: After implementing and verifying a non-trivial change, write a review report with the scope, key decisions, diagrams, risks and the few places a human should look, so reviewers don't have to read every line. Use after verification and before requesting review (feature-loop does this before its first pass), or when asked for "the report".
+description: After implementing and verifying a non-trivial change, write a review report with the scope, key decisions, diagrams, risks and the few places a human should look, so reviewers don't have to read every line. Use after verification and before requesting review (feature-loop does this before its first pass), when asked for "the report", or when explicitly asked to publish or upload a PR, feature, update, or video-verification report to AWS S3.
 ---
 
 # Implementation Report
@@ -57,6 +57,17 @@ Commands and pass/fail summaries from verify-before-done. Behaviours covered, on
 
 ### 8. Review here
 Three to five spots that need human judgment, ranked, each as `path:line` plus the question to answer. List the 🔴 files to read carefully. The appendix triages the rest: 🟡 skim, ⚪ mechanical (generated, renames, formatting).
+
+## Optional HTML publishing
+
+Default to the local Markdown report above. Only when the user explicitly asks
+to upload or publish, read [S3 publishing](references/s3-publishing.md).
+HTML can contain inline diagrams and embedded playback of explicitly approved
+verification recordings. Use the publishing reference's asset-bundle procedure
+for videos; capture real evidence with the project's verification workflow first.
+Never substitute generated video for witnessed application verification.
+Keep the local report even if publishing fails. Uploading is not permission to
+post a GitHub comment, change bucket permissions, or publish unrelated files.
 
 ## Rules
 
