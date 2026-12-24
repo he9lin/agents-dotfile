@@ -20,6 +20,17 @@ How and when to use the coding skills in `~/.agents`. Stages are defined in [WOR
 
 feature-loop applies the safety skills the change needs, and reviewers check for skipped ones. Outside feature-loop they rely on triggering, so say the phrase.
 
+## Cross-model review launch route
+
+Cross-model reviews always use **a dedicated new Rex pane + the provider's native CLI**.
+Claude uses `claude`, OpenAI uses `codex`, and Gemini uses `gemini` (or verified Agy
+for reviews). This applies regardless of the coordinator's harness.
+Unset Rex environment variables require discovery with the `rex` skill, not a
+fallback. If Rex or the native CLI/model/authentication is unavailable, stop and
+ask; never silently use built-in subagents or hosted APIs such as Bedrock.
+See AGENTS.md and requesting-code-review for verification and pane-safety details.
+This does not change research, implementation, repair, or other non-review delegation.
+
 ## Skills
 
 | Skill | Triggers on its own when | Say | Produces |

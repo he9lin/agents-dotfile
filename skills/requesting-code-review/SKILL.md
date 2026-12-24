@@ -35,9 +35,34 @@ Tell each reviewer its seat and lenses. Each still reports anything serious it n
 
 Every reviewer gets the implementation report when one exists, and must flag anything the change does that the report doesn't mention.
 
+## Cross-model reviews: dedicated Rex pane + native CLI
+
+For a requested cross-model review, or any review assigned to a different model
+family from the implementer, always use a dedicated new Rex pane and that
+provider's native CLI. This overrides the outside-Rex fallback below, regardless
+of whether the coordinator runs in OpenCode, a cloud agent, or another harness.
+It does not change research, implementation, or other non-review delegation.
+
+1. Load `rex` and discover the live target. Unset `REX_SESSION`/`REX_BLOCK` does
+   not prove Rex is unavailable: run `rex whoami --json` and verify the returned
+   pane's process/context. If identity is missing or ambiguous, use `rex ls --json`,
+   inspect candidate sessions, and ask for the target;
+   do not choose an unrelated pane based only on focus.
+2. Verify model support and authentication through the provider's native CLI,
+   not the coordinator's model catalog. Claude uses `claude`; OpenAI uses
+   `codex`; Gemini follows the native harness selection below.
+3. Launch a dedicated pane using the pane-safety rules below. Preserve permission
+   and sandbox controls. Retain output and verify the actual model/provider in
+   the completed result; a catalog listing or requested alias is not proof.
+4. If Rex, target identity, native CLI, model, or authentication fails, report the
+   exact blocker and ask (in non-interactive runs, report it and end).
+   Do not substitute built-in subagents, same-model review,
+   another terminal manager, or hosted APIs such as Bedrock. Only an explicit
+   user instruction for this task can authorize a different route.
+
 ## Route by environment
 
-**Inside Rex:** load the `rex` skill and verify the current pane/session; stale `REX_BLOCK` or an installed Rex binary is insufficient. Each reviewer must use a different family from the implementer, and two reviewers must differ from each other. Launch each through its provider-native harness in a separate new pane in the main agent's tab, with explicit checkout, label, and focus preserved. Preserve session names and existing panes. Inspect layout first; split below when another column would exceed three. Record returned pane IDs.
+**Inside Rex (also the pane rules for cross-model reviews):** load the `rex` skill and verify the current pane/session; stale `REX_BLOCK` or an installed Rex binary is insufficient. Each reviewer must use a different family from the implementer, and two reviewers must differ from each other. Launch each through its provider-native harness in a separate new pane in the main agent's tab (or the user's explicitly selected target), with explicit checkout, label, and focus preserved. Preserve session names and existing panes. Inspect layout first; split below when another column would exceed three. Record returned pane IDs.
 
 Claude uses Claude Code (`claude`); OpenAI uses Codex CLI (`codex`). For Gemini, prefer Agy when its installed configuration/help verifies Gemini support; otherwise use Gemini CLI. Agy/Antigravity is a harness, not a model family: verify the actual selected model. Never substitute OpenCode running another provider for that provider's native harness.
 
@@ -45,9 +70,9 @@ Use Agy's verified underlying family to assess independence, not its product nam
 
 Inspect native CLI help/configuration for model selection and read-only/permission controls. Do not disable safety controls. If there are insufficient distinct families for the requested seats, or pane creation, authentication, a required model, or a native harness is unavailable or fails, stop and ask (in non-interactive runs, report the blocker and end). Once running in a verified Rex pane, neither a failed pre-check nor a failed launch permits the outside-Rex fallback.
 
-**Outside Rex:** use fresh reviewer subagents through the available delegation mechanism. Prefer distinct families as above; if only one alternative exists, use it and the implementer's family for two seats. If only the implementer's family is available, two fresh same-model agents are allowed. Disclose reduced model independence. Honor explicit named selections: if unavailable, ask before replacing them. If delegation itself is unavailable, report the blocker instead of silently self-reviewing.
+**Outside Rex, only when the cross-model rule above does not apply:** use fresh reviewer subagents through the available delegation mechanism. If only the implementer's family is available, two fresh same-model agents are allowed. Disclose reduced model independence. Honor explicit named selections: if unavailable, ask before replacing them. If delegation itself is unavailable, report the blocker instead of silently self-reviewing. Selecting a different model family activates the Rex/native-CLI rule above.
 
-Here availability means models selectable through the host's subagent mechanism; an installed external CLI alone does not count. Do not shell out to another harness to broaden this default pool. Herdr and other non-Rex environments follow this same review rule.
+For this non-cross-model fallback, availability means models selectable through the host's subagent mechanism; an installed external CLI alone does not count. Herdr and other non-Rex environments follow the same distinction.
 
 ## Dispatch and collect
 
