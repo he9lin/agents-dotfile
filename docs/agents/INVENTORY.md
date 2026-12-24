@@ -6,7 +6,7 @@ Skills that existed before the upgrade (docs/upgrade-plan.md), with their line c
 
 | File | Status |
 |---|---|
-| `AGENTS.md` | Canonical global rules. Linked by `setup.sh` into `~/.config/opencode/AGENTS.md`, `~/.claude/CLAUDE.md` and a Cursor rule; by `setup-gemini.sh` into `~/.gemini/`. Not reviewed in this inventory (it is protected from automated sessions). The block to add is in `docs/agents/AGENTS-additions.md`. |
+| `AGENTS.md` | Canonical global rules. Linked by `setup.sh` into `~/.config/opencode/AGENTS.md`, `~/.claude/CLAUDE.md` and a Cursor rule; by `setup-gemini.sh` into `~/.gemini/`. The Scope, Workflow, Project facts and Skills guide sections are installed; `docs/agents/AGENTS-additions.md` records that status. Maintain the rules in AGENTS.md. |
 | `setup.sh`, `setup-gemini.sh` | Symlink wiring for opencode, Claude Code, Cursor, Gemini/Antigravity. Already agent-agnostic. |
 
 ## Skills
@@ -32,7 +32,7 @@ Skills that existed before the upgrade (docs/upgrade-plan.md), with their line c
 ## Findings
 
 1. **Lock entries removed.** Phase 0 removed 48 entries from `.skill-lock.json` for skills that aren't in `skills/`: 47 from `backnotprop/pstack` and `stablyai/orca`'s `orchestration`. Keep them out: with those entries present, `npx skills update -g` (tested with 1.12.2) reinstalls the missing skills into `skills/`. pstack is also in Cursor's plugin cache, which the lock file doesn't control, so its redesign principle may still load in Cursor.
-2. **Conflict: scope.** ub-mode's "Redesign From First Principles" pushes toward widening a change. scope-contract takes precedence, but outside feature-loop that depends on adding the AGENTS.md block. review-design's similar line was reworded.
+2. **Conflict: scope.** ub-mode's "Redesign From First Principles" pushes toward widening a change. The installed AGENTS.md scope rule and scope-contract take precedence, including outside feature-loop. review-design's similar line was reworded.
 3. **Inconsistent vendoring.** `.gitignore` ignores archify and find-skills as upstream, while ub-mode, show-me, migrate-oxlint-config, convert-documents-to-markdown and the Matt Pocock skills are tracked. Pick one rule.
 4. **Vague or overlapping triggers.** None severe. feature-loop and requesting-code-review both describe reviewer selection, but feature-loop defers to requesting-code-review explicitly, which is fine.
 5. **No vendor-specific skill features** beyond `agents/openai.yaml` metadata (harmless for other agents) and `disable-model-invocation` (ignored by agents that don't support it).
@@ -42,4 +42,4 @@ Skills that existed before the upgrade (docs/upgrade-plan.md), with their line c
 
 - **Genericity:** no project names, hosts, database sizes or hard-coded commands in the skills. Domain examples in functional-design's references (appointments, invoices, payments) are generic illustrations, not project facts. Stack-specific advice lives only in `references/` files (migration-safety: postgres, ecto; functional-design: property-testing library table).
 - **Triggers:** examples for every coding-flow skill are in `docs/agents/TRIGGERS.md`.
-- **Not done here:** a dry run on a real feature (needs a project session) and slimming `AGENTS.md` (protected; see AGENTS-additions.md). Do both by hand.
+- **Not done here:** a dry run on a real feature (needs a project session) and slimming `AGENTS.md`. The additions are installed; neither remaining task is part of that installation.

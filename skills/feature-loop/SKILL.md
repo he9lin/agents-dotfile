@@ -20,6 +20,7 @@ Coordinate feature delivery using the existing functional-design and review-desi
   | **Normal** | Everything else, including major dependency bumps | One; full review-design checklist | 2 |
 
   The number of slices alone never makes a change Big. This table is separate from the small/big distinction under "Model preferences". The tier is provisional until the plan exists: confirm it at the end of planning step 2, and raise it if the work turns out riskier.
+- Safety checks apply at every tier. For Trivial changes, include safety skills' required answers, checklists and risks in the review packet and final handoff instead of a separate implementation report.
 - The pass limit is a ceiling, not a target: stop early as described in "Resolve and repeat". An explicit limit of one to three from the user replaces it. A pass means one review of the current change, not one finding or repair.
 - Use the local requesting-code-review skill for reviewer selection, Rex routing, dual-review requests, and disclosed non-Rex fallback. Its review-specific rules take precedence over worker routing below. Do not claim model independence merely because a fresh agent was created.
 - For implementation and repair workers, use Visible worker panes when Rex can open a pane; otherwise use supported delegation and report the limitation. For reviewers, always use requesting-code-review, including its stricter Rex failure handling.

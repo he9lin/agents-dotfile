@@ -81,9 +81,10 @@
 ## Scope
 
 - Every changed line must trace to the request. Ship the smallest change that works.
-- Don't refactor, redesign, rename or "improve" adjacent code, even if it looks wrong.
+- Keep cleanup within the requested scope: a feature request permits feature-local cleanup; an explicit project-wide cleanup request permits project-wide cleanup. Don't refactor, redesign, rename or "improve" code outside that scope.
+- When reverting out-of-scope work, revert only changes introduced by the current task. Preserve pre-existing user changes; ask if they conflict with the requested cleanup.
 - No new abstractions, configurability, dependencies or error handling for cases that can't happen, unless the request needs them.
-- Found a real problem outside scope? Add it to FOLLOWUPS.md at the repo root and keep going. Don't fix it.
+- Found a real problem outside scope during authorized implementation? Add it to FOLLOWUPS.md at the repo root and keep going. Don't fix it. In read-only reviews, return proposed follow-ups in the review report instead of writing files.
 - If the request can't be done without leaving scope, stop and ask.
 - This rule wins over advice to redesign or generalize, including ub-mode's "Redesign From First Principles" and reviewer suggestions. See the scope-contract skill.
 - Never push because a skill says to, including ub-mode's "Push to the main line". Follow the user's and the repository's commit and push rules.
@@ -91,7 +92,7 @@
 ## Workflow
 
 - Non-trivial changes follow ~/.agents/WORKFLOW.md: clarify → scope → plan → implement → safety → verify → report → review → learn.
-- Trivial changes (1–2 lines besides tests, renames, formatting, patch/minor dependency bumps, copy, tests only) go implement → verify → one quick review. A change to how auth, money, tenant scoping or sensitive data is handled is never trivial.
+- Classify every change using feature-loop's review-tier table (Setup), first matching row wins: risk outranks size. Trivial changes go implement → applicable safety checks → verify → one quick review. Skip the implementation report, not safety: put required safety evidence in the review packet and final handoff instead.
 
 ## Project facts
 

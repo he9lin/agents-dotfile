@@ -31,7 +31,7 @@ A lens is a focused part of the review-design checklist. Use lenses when the coo
 | A: behaviour | Scope (checklist 1), requirements and correctness (2), edge cases and failure modes (retries, concurrency, partial failure, out-of-order events, time zones, rollback), integration across slices, modules and repositories |
 | B: design and safety | Types and boundaries via functional-design (4), simplicity (3), performance (5), architecture (6), tests (7), production safety (8) |
 
-Tell each reviewer its seat and lenses. Each still reports anything serious it notices outside its lenses, marked as such. With one seat, the reviewer applies the whole checklist, scope first. For a light per-slice review or a Trivial-tier review, ask only for scope and correctness.
+Tell each reviewer its seat and lenses. Each still reports anything serious it notices outside its lenses, marked as such. With one seat, the reviewer applies the whole checklist, scope first. For a light per-slice review or a Trivial-tier review, ask only for scope and correctness. For a narrowed repair pass requested by feature-loop, follow its "Resolve and repeat" coverage instead, including when only one seat remains: verify dispositions, inspect repairs and direct callers, and focus on lenses that produced material findings. Still provide the whole feature scope.
 
 Every reviewer gets the implementation report when one exists, and must flag anything the change does that the report doesn't mention.
 

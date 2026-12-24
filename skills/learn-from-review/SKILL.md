@@ -9,7 +9,7 @@ Reviews catch problems once. This skill makes the agents catch them by default n
 
 ## 1. Record
 
-Append each Critical or Important finding, and every finding a human caught that agent reviewers missed, to `~/.agents/docs/agents/FINDINGS.md`:
+During authorized implementation or an explicit learning task, append each Critical or Important finding, and every finding a human caught that agent reviewers missed, to `docs/agents/FINDINGS.md` in the active project's worktree. Do not write to the global `~/.agents` checkout from another project's task. During a read-only review, return proposed entries in the review report instead of writing files.
 
 ```md
 | Date | Project | Category | Caught by | Missed by | Summary | Where |
@@ -24,7 +24,7 @@ When a category or pattern appears twice or more, or a human caught something th
 - the exact wording, as a diff,
 - the findings that motivate it.
 
-Don't apply proposed rules without the user's OK.
+Don't apply proposed rules without the user's OK. Global skill improvements are a separate change in an appropriate `.agents` worktree, not edits to its active global checkout from the project session.
 
 ## 3. Prune
 

@@ -16,9 +16,9 @@ Every non-trivial code change follows these stages. Each stage names the skill t
 
 ## Trivial changes
 
-A trivial change is 1–2 lines besides tests, a rename, formatting, a patch or minor dependency bump, copy, or tests only. It goes implement → verify → one quick review (scope and correctness) and skips the rest.
+Classify changes with [feature-loop's review-tier table](skills/feature-loop/SKILL.md#setup), first matching row wins: risk outranks size. Use it for features, bug fixes and cleanup alike.
 
-Risk outranks size: a one-line change to how auth, money, tenant scoping or sensitive data is handled is not trivial. feature-loop's tier table is the authority.
+Trivial changes go implement → applicable safety checks → verify → one quick review (scope and correctness), without the other stages. Safety skills still apply at every tier. When they request implementation-report sections for a Trivial change, put those answers, checklists and risks in the review packet and final handoff instead; no separate implementation report is required.
 
 ## Conflicting advice
 
